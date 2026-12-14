@@ -88,8 +88,6 @@ export class PathnameRouting implements ShowcaseRouting {
 export class QueryRouting implements ShowcaseRouting {
   protected sandboxPathname: string;
 
-  // @todo вот тут добавить "./" раньше было без
-  // проверить и убедиться что все норм
   constructor(options: QueryRoutingOptions = {}) {
     this.sandboxPathname = options.sandboxPathname ?? './sandbox.html';
   }

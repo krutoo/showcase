@@ -39,7 +39,7 @@ export interface StandaloneAppConfig {
   routing?: ShowcaseRouting;
 
   /** Enables search by stories in sidebar and mobile modal menu. */
-  storySearch?: boolean; // @todo rename to just search?
+  storySearch?: boolean;
 
   /** Story that would be shown when there is no pathname in location on start. */
   defaultStory?: {

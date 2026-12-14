@@ -7,7 +7,7 @@ import { Link } from '../link';
 import styles from './header-links.m.css';
 
 export function HeaderButtons(): ReactNode {
-  const { config, toggleMenu } = useContext(ShowcaseContext);
+  const { config, menu } = useContext(ShowcaseContext);
   const { headerLinks, colorSchemes } = config;
   const mobile = useMatchMedia('(max-width: 960px)');
 
@@ -26,7 +26,11 @@ export function HeaderButtons(): ReactNode {
       )}
 
       {mobile && (
-        <BurgerMenuSVG role='button' className={styles.menuIcon} onClick={() => toggleMenu(true)} />
+        <BurgerMenuSVG
+          role='button'
+          className={styles.menuIcon}
+          onClick={() => menu.toggle(true)}
+        />
       )}
     </div>
   );
