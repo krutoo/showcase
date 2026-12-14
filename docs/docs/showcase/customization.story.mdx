@@ -127,7 +127,7 @@ export function App() {
   return (
     // finally we need to provide components to ShowcaseApp
     <ComponentRegistryContext value={ShowcaseComponents}>
-      <ShowcaseApp {/* ...your configuration */} />
+      <ShowcaseApp {...yourConfigHere} />
     </ComponentRegistryContext>
   );
 }
@@ -160,7 +160,32 @@ How to use layout components:
 
 ## Integrations
 
-Coming soon...
+Currently there is single integration - `shiki` based `CodeBlock` component.
+Default component has no syntax highlighting so this integration does.
+
+You can use it through `ComponentRegistryContext`:
+
+```tsx
+import { CodeBlock } from '@krutoo/showcase/integrations-shiki';
+import {
+  ComponentRegistryContext,
+  DefaultComponents,
+  ShowcaseApp,
+} from '@krutoo/showcase/runtime-showcase';
+
+const ShowcaseComponents = {
+  ...DefaultComponents,
+  CodeBlock,
+};
+
+export function App() {
+  return (
+    <ComponentRegistryContext value={ShowcaseComponents}>
+      <ShowcaseApp {...yourConfigHere} />
+    </ComponentRegistryContext>
+  );
+}
+```
 
 ## Routing
 
