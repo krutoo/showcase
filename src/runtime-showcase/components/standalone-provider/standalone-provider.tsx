@@ -1,7 +1,8 @@
-import { type ReactNode, useMemo, useState } from 'react';
+import { type ReactNode, useEffect, useMemo } from 'react';
 import { isObject } from '@krutoo/utils';
-import { RouterContext } from '@krutoo/utils/react';
+import { RouterContext, useStableCallback } from '@krutoo/utils/react';
 import { BrowserRouter } from '@krutoo/utils/router';
+import { createStore } from '@krutoo/utils/store';
 import { RoutingContext, extendRouting } from '../../context/routing';
 import { ShowcaseContext, type ShowcaseContextValue } from '../../context/showcase';
 import { useMountEffect } from '../../shared/hooks';
@@ -24,8 +25,8 @@ export function StandaloneProvider(props: StandaloneProviderProps): ReactNode {
     defineStoryUrl,
   } = props;
 
-  // @todo store
-  const [menuOpen, toggleMenu] = useState(false);
+  const menuStore = useMemo(() => createStore<{ open: boolean }>({ open: false }), []);
+  const toggleMenu = useStableCallback(() => menuStore.set({ open: !menuStore.get().open }));
 
   const router = useMemo(() => givenRouter ?? new BrowserRouter(), [givenRouter]);
 
@@ -83,16 +84,18 @@ export function StandaloneProvider(props: StandaloneProviderProps): ReactNode {
       routing,
       defaultStory,
     },
-
-    // menu slice
-    menuOpen,
-    toggleMenu,
+    menu: {
+      store: menuStore,
+      toggle: toggleMenu,
+    },
   };
 
-  // @todo remove this step when provided?
-  useMountEffect(() => {
-    return router.connect();
-  });
+  // connect router if it is created internally
+  useEffect(() => {
+    if (!givenRouter) {
+      return router.connect();
+    }
+  }, [givenRouter, router]);
 
   // navigate to story by location or to default story
   useMountEffect(() => {

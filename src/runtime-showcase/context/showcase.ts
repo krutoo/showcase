@@ -1,5 +1,6 @@
-import { type Context, createContext, useContext, useMemo } from 'react';
+import { type Context, createContext, useContext, useMemo, useSyncExternalStore } from 'react';
 import { useLocation } from '@krutoo/utils/react';
+import { type Store, createStore } from '@krutoo/utils/store';
 import type { StoryModule } from '#core';
 import { StoryService } from '#runtime';
 import type { ShowcaseRouting } from '../types';
@@ -25,10 +26,10 @@ export interface ShowcaseContextValue {
   };
 
   /** Menu open state. */
-  menuOpen: boolean;
-
-  /** Toggle menu state. */
-  toggleMenu(open: boolean): void;
+  menu: {
+    store: Store<{ open: boolean }>;
+    toggle: (open: boolean) => void;
+  };
 }
 
 /** Context that available inside ShowcaseApp. */
@@ -51,8 +52,10 @@ export const ShowcaseContext: Context<ShowcaseContextValue> = createContext<Show
       pathname: '/',
     },
   },
-  menuOpen: false,
-  toggleMenu() {},
+  menu: {
+    store: createStore({ open: false }),
+    toggle: () => {},
+  },
 });
 
 ShowcaseContext.displayName = 'ShowcaseContext';
@@ -96,9 +99,11 @@ export function useMenuItems({ grouping = true }: { grouping?: boolean } = {}): 
 }
 
 export function useMainMenu(): [boolean, (open: boolean) => void] {
-  const { menuOpen, toggleMenu } = useContext(ShowcaseContext);
+  const { menu } = useContext(ShowcaseContext);
+  const { store, toggle } = menu;
+  const state = useSyncExternalStore(store.subscribe, store.get, store.get);
 
-  return useMemo(() => [menuOpen, toggleMenu], [menuOpen, toggleMenu]);
+  return useMemo(() => [state.open, toggle], [state.open, toggle]);
 }
 
 export function useStorySearchResult(query: string): StoryModule[] {
