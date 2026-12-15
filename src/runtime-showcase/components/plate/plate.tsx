@@ -12,11 +12,21 @@ export function Plate({ children, className, ...restProps }: PlateProps): ReactN
   );
 }
 
-export type PlateBodyProps = HTMLAttributes<HTMLDivElement>;
+export type PlateBodyProps = HTMLAttributes<HTMLDivElement> & {
+  padding?: 'unset';
+};
 
-export function PlateBody({ children, className, ...restProps }: PlateBodyProps): ReactNode {
+export function PlateBody({
+  children,
+  className,
+  padding,
+  ...restProps
+}: PlateBodyProps): ReactNode {
   return (
-    <div {...restProps} className={classNames(styles.body, className)}>
+    <div
+      {...restProps}
+      className={classNames(styles.body, padding !== 'unset' && styles.bodyPadding, className)}
+    >
       {children}
     </div>
   );

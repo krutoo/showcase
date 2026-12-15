@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { emitStoriesEntrypoint } from '@krutoo/showcase/build';
 import rspack, { type Configuration } from '@rspack/core';
+import remarkGfm from 'remark-gfm';
 
 const storiesEntrypoint = './.generated/found-stories.js';
 
@@ -69,6 +70,9 @@ export default {
       {
         test: /\.mdx?$/,
         loader: '@mdx-js/loader',
+        options: {
+          remarkPlugins: [remarkGfm],
+        },
       },
 
       // Raw import support

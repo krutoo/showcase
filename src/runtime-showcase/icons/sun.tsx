@@ -2,7 +2,7 @@ import { type ComponentType, type SVGProps, forwardRef } from 'react';
 import type { IconProps } from './types';
 
 export const SunSVG: ComponentType<SVGProps<SVGSVGElement>> = forwardRef<SVGSVGElement, IconProps>(
-  function SunSVG(props, ref) {
+  function Sun(props, ref) {
     return (
       <svg
         ref={ref}

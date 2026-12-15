@@ -1,7 +1,3 @@
-.root {
-  --showcase-ui-plate-body-padding: 0px;
-}
-
 .tabs {
   box-sizing: border-box;
   height: 3rem;
