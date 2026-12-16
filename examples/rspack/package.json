@@ -4,7 +4,7 @@
   "type": "module",
   "version": "0.0.0",
   "scripts": {
-    "preparing": "npm i --no-save ../../krutoo-showcase-0.0.0.tgz",
+    "preparing": "npm i --no-save --no-audit --no-fund ../../krutoo-showcase-0.0.0.tgz",
     "check": "tsc -p . --noEmit",
     "dev": "rspack serve",
     "build": "rspack"
@@ -17,6 +17,7 @@
     "@types/node": "^24.13.4",
     "@types/react": "^19.0.8",
     "@types/react-dom": "^19.0.3",
+    "remark-gfm": "^4.0.1",
     "typescript": "^5.7.3"
   },
   "dependencies": {

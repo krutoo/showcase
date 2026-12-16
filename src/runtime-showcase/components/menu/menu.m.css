@@ -11,8 +11,8 @@
   align-items: center;
   text-decoration: none;
   padding: 0.5rem 1rem;
-  color: var(--showcase-ui-menuitem-color, #000);
-  background: var(--showcase-ui-menuitem-background, none);
+  color: var(--showcase-ui-menuitem-text, #000);
+  background: var(--showcase-ui-menuitem-bg, none);
 }
 
 .menuitemTitle:not(.interactive) {
@@ -22,13 +22,13 @@
 .menuitem:not(.active) > .menuitemTitle.interactive:hover,
 .menuitem:not(.active) > .menuitemTitle.interactive:focus-visible {
   cursor: pointer;
-  color: var(--showcase-ui-menuitem-hover-color, #000);
-  background: var(--showcase-ui-menuitem-hover-background, #f2f3f6);
+  color: var(--showcase-ui-menuitem-text-hover, #000);
+  background: var(--showcase-ui-menuitem-bg-hover, #f2f3f6);
 }
 
 .menuitem.active > .menuitemTitle {
-  color: var(--showcase-ui-menuitem-active-color, #000);
-  background: var(--showcase-ui-menuitem-active-background, #eaebf1);
+  color: var(--showcase-ui-menuitem-text-active, #000);
+  background: var(--showcase-ui-menuitem-bg-active, #eaebf1);
 }
 
 .bold {

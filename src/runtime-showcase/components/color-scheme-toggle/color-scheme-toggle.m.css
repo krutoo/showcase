@@ -10,7 +10,7 @@
   padding: 0;
   margin: 0;
   background: transparent;
-  color: var(--showcase-ui-link-color, #646464);
+  color: var(--showcase-ui-link-text, #646464);
   box-shadow: 0 0 0 1px currentColor;
   border-radius: 4px;
   transition: color 120ms ease-in-out;
@@ -18,7 +18,7 @@
 
 .root:hover {
   cursor: pointer;
-  color: var(--showcase-ui-link-hover-color, #323232);
+  color: var(--showcase-ui-link-text-hover, #323232);
   background: transparent;
 }
 

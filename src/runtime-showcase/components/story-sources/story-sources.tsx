@@ -24,7 +24,7 @@ export function StorySources({ story, className }: StorySourcesProps): ReactNode
   }, [story]);
 
   return (
-    <Plate className={classNames(styles.root, className)}>
+    <Plate className={className}>
       <PlateHeader>
         <div className={styles.tabs}>
           <div
@@ -50,7 +50,7 @@ export function StorySources({ story, className }: StorySourcesProps): ReactNode
           ))}
         </div>
       </PlateHeader>
-      <PlateBody>
+      <PlateBody padding='unset'>
         <CodeBlock lang={lang}>{source}</CodeBlock>
       </PlateBody>
     </Plate>

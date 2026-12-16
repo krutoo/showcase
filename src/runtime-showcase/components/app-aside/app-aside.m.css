@@ -25,14 +25,16 @@ input.searchInput {
   padding-top: 1rem;
 }
 
-.scrollable, .scrollable:hover {
-  scrollbar-color: var(--showcase-ui-scrollbar-thumb-color, #00000032) var(--showcase-ui-scrollbar-track-color, transparent); 
+.scrollable,
+.scrollable:hover {
+  scrollbar-color: var(--showcase-ui-scrollbar-thumb, #00000032)
+    var(--showcase-ui-scrollbar-track, transparent);
 }
 
 .scrollable::-webkit-scrollbar-track {
-  background: var(--showcase-ui-scrollbar-track-color, transparent);
+  background: var(--showcase-ui-scrollbar-track, transparent);
 }
 
 .scrollable::-webkit-scrollbar-thumb {
-  background-color: var(--showcase-ui-scrollbar-thumb-color, #00000032); 
+  background-color: var(--showcase-ui-scrollbar-thumb, #00000032);
 }
