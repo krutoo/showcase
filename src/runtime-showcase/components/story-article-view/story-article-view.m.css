@@ -1,33 +1,27 @@
-.layout {
-  width: var(--showcase-ui-mdx-layout-width, 1024px);
-  max-width: 100%;
-  margin-left: auto;
-  margin-right: auto;
-  padding: 2rem;
-}
+/* IMPORTANT: `:where` is used to make selectors specificity as "0, 0, 0" */
 
-.mdx {
+.article {
   box-sizing: border-box;
   flex-grow: 1;
-  line-height: 1.65;
+  line-height: 1.5;
   word-wrap: break-word;
 }
 
-.mdx * {
+:where(.article) * {
   box-sizing: border-box;
 }
 
-.mdx h1,
-.mdx h2,
-.mdx h3,
-.mdx h4 {
+:where(.article) h1,
+:where(.article) h2,
+:where(.article) h3,
+:where(.article) h4 {
   margin-top: 1.75em;
   margin-bottom: 0.75em;
   font-weight: 600;
   line-height: 1.25;
 }
 
-.mdx h1 {
+:where(.article) h1 {
   display: block;
   font-size: 2em;
   padding-bottom: 0.3em;
@@ -36,7 +30,7 @@
   margin-right: 0;
 }
 
-.mdx h2 {
+:where(.article) h2 {
   display: block;
   font-size: 1.5em;
   padding-bottom: 0.25em;
@@ -45,20 +39,20 @@
   margin-right: 0;
 }
 
-.mdx h3 {
+:where(.article) h3 {
   display: block;
   font-size: 1.25em;
   margin-left: 0;
   margin-right: 0;
 }
 
-.mdx h4 {
+:where(.article) h4 {
   display: block;
   margin-left: 0;
   margin-right: 0;
 }
 
-.mdx h5 {
+:where(.article) h5 {
   display: block;
   font-size: 0.83em;
   margin-top: 1.67em;
@@ -67,7 +61,7 @@
   margin-right: 0;
 }
 
-.mdx h6 {
+:where(.article) h6 {
   display: block;
   font-size: 0.67em;
   margin-top: 2.33em;
@@ -76,17 +70,17 @@
   margin-right: 0;
 }
 
-.mdx p,
-.mdx ul,
-.mdx ol,
-.mdx blockquote,
-.mdx pre,
-.mdx table {
+:where(.article) p,
+:where(.article) ul,
+:where(.article) ol,
+:where(.article) blockquote,
+:where(.article) pre,
+:where(.article) table {
   margin-top: 0;
   margin-bottom: 1.25em;
 }
 
-.mdx p {
+:where(.article) p {
   display: block;
   margin-top: 1em;
   margin-bottom: 1em;
@@ -94,24 +88,31 @@
   margin-right: 0;
 }
 
-.mdx a {
+:where(.article) a {
   color: #3498db;
   text-decoration: underline;
 }
 
-.mdx i,
-.mdx em {
+:where(.article) i,
+:where(.article) em {
   font-style: italic;
 }
 
-.mdx b,
-.mdx strong {
+:where(.article) b,
+:where(.article) strong {
   font-weight: bolder;
 }
 
-.mdx pre {
+:where(.article) pre {
   display: flex;
-  font-family: monospace;
+  font-family:
+    Menlo,
+    Consolas,
+    Monaco,
+    Adwaita Mono,
+    Liberation Mono,
+    Lucida Console,
+    monospace;
   white-space: pre;
   margin: 1em 0;
   padding: 1rem;
@@ -122,17 +123,25 @@
   overflow-x: auto;
 }
 
-.mdx code {
-  font-family: monospace;
+:where(.article) code {
+  font-family:
+    Menlo,
+    Consolas,
+    Monaco,
+    Adwaita Mono,
+    Liberation Mono,
+    Lucida Console,
+    monospace;
 }
 
-.mdx pre > code {
+:where(.article) pre > code {
   display: block;
   width: 0;
   flex-grow: 1;
+  line-height: 1.32;
 }
 
-.mdx ul {
+:where(.article) ul {
   display: block;
   list-style-type: disc;
   list-style-position: outside;
@@ -143,7 +152,7 @@
   padding-left: 1.6em;
 }
 
-.mdx ol {
+:where(.article) ol {
   display: block;
   list-style-type: decimal;
   list-style-position: outside;
@@ -154,11 +163,11 @@
   padding-left: 1.6em;
 }
 
-.mdx li + li {
+:where(.article) li + li {
   margin-top: 0.35em;
 }
 
-.mdx blockquote {
+:where(.article) blockquote {
   margin-left: 0;
   padding-top: 0.25em;
   padding-bottom: 0.25em;
@@ -168,48 +177,49 @@
   border-left: 3px solid var(--showcase-ui-mdx-blockquote-accent, #ddd);
 }
 
-.mdx blockquote cite {
+:where(.article) blockquote cite {
   color: var(--showcase-ui-mdx-blockquote-cite, #bfbfbf);
 }
 
-.mdx blockquote cite:before {
+:where(.article) blockquote cite:before {
   content: '\2014 \00A0';
 }
 
-.mdx blockquote p {
+:where(.article) blockquote p {
   margin-top: 0;
   margin-bottom: 0;
   color: var(--showcase-ui-mdx-blockquote-text, #aaa);
 }
 
-.mdx table {
+:where(.article) table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.95em;
 }
 
-.mdx th,
-.mdx td {
+:where(.article) th,
+:where(.article) td {
   padding: 0.6em 0.9em;
   border: 1px solid var(--showcase-ui-border-primary, #ddd);
   text-align: left;
 }
 
-.mdx th {
+:where(.article) th {
   font-weight: 600;
 }
 
-.mdx hr {
+:where(.article) hr {
   height: 1px;
   border: 0;
   background-color: var(--showcase-ui-border-primary, #ddd);
   margin: 2em 0;
 }
 
-.mdx img {
+:where(.article) img {
   max-width: 100%;
   height: auto;
   border-radius: 8px;
   display: block;
-  margin: 1.5em auto;
+  margin-top: 1.5em;
+  margin-bottom: 1.5em;
 }

@@ -1,40 +1,56 @@
-import { type HTMLAttributes, type ReactNode, useContext, useEffect, useState } from 'react';
-import classNames from 'classnames';
-import { type HighlighterCore } from 'shiki/core';
+import {
+  type HTMLAttributes,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
 import { ColorSchemesContext } from '../../../../runtime-showcase';
-import { getDefaultTheme, getHighlighterCore, getProcessedLang } from './utils';
-import styles from './code-block.m.css';
+import { useHighlighter } from './hooks';
+import type { CodeBlockProps } from './types';
+import { defineSource } from './utils';
 
-export interface CodeBlockProps extends HTMLAttributes<HTMLDivElement> {
-  lang?: string;
-}
-
-interface SingletonPool {
-  highlighter: null | HighlighterCore;
-}
-
-const singletons: SingletonPool = {
-  highlighter: null,
-};
-
-export function CodeBlock({ lang, children, className, ...restProps }: CodeBlockProps): ReactNode {
+export function CodeBlock({
+  rootRef,
+  lang,
+  children,
+  background,
+  style,
+  ...restProps
+}: CodeBlockProps): ReactNode {
   const { colorScheme } = useContext(ColorSchemesContext);
-  const highlighter = useHighlighter();
+  const { highlighter, getTheme } = useHighlighter();
   const [parsed, setParsed] = useState<string | null>(null);
 
+  const source = useMemo(() => {
+    return defineSource({ children, lang });
+  }, [children, lang]);
+
   useEffect(() => {
+    if (!source) {
+      setParsed(null);
+      return;
+    }
+
     if (!highlighter) {
       return;
     }
 
-    if (typeof children !== 'string') {
-      return;
-    }
-
     try {
-      const html = highlighter.codeToHtml(children, {
-        lang: getProcessedLang(lang ?? 'text'),
-        theme: getDefaultTheme(colorScheme === 'dark'),
+      const html = highlighter.codeToHtml(source.code, {
+        lang: source.lang ?? 'plaintext',
+        theme: getTheme({ colorScheme }),
+        transformers:
+          background === 'unset'
+            ? [
+                {
+                  pre(node) {
+                    delete node.properties.style;
+                  },
+                },
+              ]
+            : undefined,
       });
 
       setParsed(html);
@@ -42,11 +58,14 @@ export function CodeBlock({ lang, children, className, ...restProps }: CodeBlock
       // eslint-disable-next-line no-console
       console.error(error);
     }
-  }, [children, lang, highlighter, colorScheme]);
+  }, [highlighter, getTheme, colorScheme, source, background]);
 
   const props: HTMLAttributes<HTMLDivElement> = {
-    className: classNames(styles.root, className),
     ...restProps,
+    style: {
+      display: 'contents',
+      ...style,
+    },
   };
 
   if (parsed) {
@@ -55,36 +74,5 @@ export function CodeBlock({ lang, children, className, ...restProps }: CodeBlock
     props.children = <pre>{children}</pre>;
   }
 
-  return <div {...props} />;
-}
-
-function useHighlighter(): HighlighterCore | null {
-  const [highlighter, setHighlighter] = useState<HighlighterCore | null>(null);
-
-  useEffect(() => {
-    let mount = true;
-
-    if (singletons.highlighter) {
-      setHighlighter(singletons.highlighter);
-      return;
-    }
-
-    getHighlighterCore()
-      .then(result => {
-        if (!mount) {
-          return;
-        }
-
-        singletons.highlighter = result;
-        setHighlighter(result);
-      })
-      // eslint-disable-next-line no-console
-      .catch(console.error);
-
-    return () => {
-      mount = false;
-    };
-  }, []);
-
-  return highlighter;
+  return <div ref={rootRef} {...props} />;
 }

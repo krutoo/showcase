@@ -1,45 +1,68 @@
-import { useContext, useEffect } from 'react';
-import { useLatestRef, useMatchMedia, useStorageItem } from '@krutoo/utils/react';
+import { useContext, useEffect, useMemo } from 'react';
+import { useMatchMedia, useShallowMemo, useStorageItem } from '@krutoo/utils/react';
 import { ShowcaseContext } from '../../context/showcase';
 
-export function useColorSchemeState({ classes }: { classes: Record<string, string | undefined> }): {
+export interface UseColorSchemeStateOptions {
+  classes: Record<string, string | undefined>;
+}
+
+export interface UseColorSchemeStateReturn {
   colorScheme: 'dark' | 'light';
   toggleColorScheme: VoidFunction;
-} {
+  props:
+    | undefined
+    | {
+        className: string;
+        dataAttr: string;
+      };
+}
+
+export function useColorSchemeState({
+  classes,
+}: UseColorSchemeStateOptions): UseColorSchemeStateReturn {
   const { config } = useContext(ShowcaseContext);
-
+  const { defaults, enabled, attributeTarget } = config.colorSchemes;
   const isDefaultDark = useMatchMedia('(prefers-color-scheme: dark)');
-  const defaultScheme = config.colorSchemes.enabled && isDefaultDark ? 'dark' : 'light';
-
-  const [savedScheme, setSavedScheme] = useStorageItem('showcase:color-scheme', {
+  const defaultScheme = enabled && isDefaultDark ? 'dark' : 'light';
+  const storageItemKey = `${config.title ?? 'showcase'}:color-scheme`;
+  const [savedScheme, setSavedScheme] = useStorageItem(storageItemKey, {
     storage: () => localStorage,
   });
 
   const scheme = savedScheme ?? defaultScheme;
-  const classesRef = useLatestRef(classes);
+  const stableClasses = useShallowMemo(classes);
+  const className = stableClasses[scheme] ?? '';
+  const enabledForRoot = enabled && attributeTarget === 'rootElement';
 
   useEffect(() => {
-    if (config.colorSchemes.attributeTarget !== 'documentElement') {
+    if (attributeTarget !== 'documentElement') {
       return;
     }
 
-    const className = classesRef.current![scheme] ?? '';
-
-    if (scheme && config.colorSchemes.enabled) {
+    if (enabled && scheme) {
       document.documentElement.setAttribute('data-color-scheme', scheme);
-      document.documentElement.classList.add(className);
+
+      if (defaults) {
+        document.documentElement.classList.add(className);
+      }
+
+      return () => {
+        document.documentElement.removeAttribute('data-color-scheme');
+
+        if (defaults) {
+          document.documentElement.classList.remove(className);
+        }
+      };
     }
+  }, [enabled, attributeTarget, defaults, scheme, className]);
 
-    return () => {
-      document.documentElement.removeAttribute('data-color-scheme');
-      document.documentElement.classList.remove(className);
+  return useMemo(() => {
+    return {
+      colorScheme: scheme as 'light' | 'dark',
+      toggleColorScheme: () => {
+        setSavedScheme(scheme === 'dark' ? 'light' : 'dark');
+      },
+      props: enabledForRoot ? { className, dataAttr: scheme } : undefined,
     };
-  }, [config.colorSchemes, scheme, classesRef]);
-
-  return {
-    colorScheme: scheme as 'light' | 'dark',
-    toggleColorScheme: () => {
-      setSavedScheme(scheme === 'dark' ? 'light' : 'dark');
-    },
-  };
+  }, [scheme, setSavedScheme, className, enabledForRoot]);
 }

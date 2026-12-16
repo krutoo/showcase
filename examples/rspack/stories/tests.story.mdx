@@ -3,54 +3,54 @@ export const meta = {
   category: '',
 };
 
-# Заголовок первого уровня (H1) — Проверка переноса очень длинного заголовка на вторую строку
+# Level 1 Heading (H1) — Testing the wrap of a very long heading onto a second line
 
-Вводный абзац текста. Здесь можно оценить базовый межстрочный интервал (`line-height`), ширину колонки и контрастность основного текста. Внутри обычного абзаца часто встречаются **жирный текст**, _курсив_, **_жирный курсив_**, ~~зачеркнутый текст~~, а также [обычная ссылка](https://example.com) и `инлайн-код` для проверки их выравнивания по базовой линии шрифта.
+Introductory paragraph of text. Here you can evaluate the base line spacing (`line-height`), the column width and the contrast of the body text. A regular paragraph often contains **bold text**, _italic_, **_bold italic_**, ~~strikethrough text~~, as well as a [regular link](https://example.com) and `inline code` to check their alignment along the font baseline.
 
-## Заголовок второго уровня (H2)
+## Level 2 Heading (H2)
 
-Второй абзац сразу после заголовка. Хорошо, когда в тексте есть клавиатурные сокращения вроде <kbd>Ctrl</kbd> + <kbd>C</kbd> или сноски[^1], чтобы проверить, как ведут себя нестандартные теги.
+A second paragraph right after the heading. It is good when the text has keyboard shortcuts like <kbd>Ctrl</kbd> + <kbd>C</kbd> or footnotes[^1], so you can check how non-standard tags behave.
 
-### Заголовок третьего уровня (H3)
+### Level 3 Heading (H3)
 
-#### Заголовок четвертого уровня (H4)
-
----
-
-### Списки и вложенность
-
-1. Первый пункт нумерованного списка.
-2. Второй пункт с более длинным текстом, который должен переноситься на следующую строку, сохраняя правильный левый отступ от маркера.
-   - Вложенный маркированный список.
-   - Второй вложенный пункт с `инлайн-кодом` и **жирным выделением**.
-     1. Третий уровень вложенности (нумерованный).
-     2. Еще один глубоко вложенный пункт.
-3. Третий пункт основного списка.
-
-#### Чекбоксы (GFM Task Lists)
-
-- [x] Настроить базовую типографику
-- [x] Добавить CSS-переменные для цветов
-- [ ] Проверить отображение чекбоксов и убрать у них стандартные точки списка (`list-style: none`)
+#### Level 4 Heading (H4)
 
 ---
 
-### Цитаты (Blockquotes)
+### Lists and Nesting
 
-> Обычная однострочная цитата. Хороший тест для левой акцентной рамки и фоновой заливки (`--bg-sunken`).
+1. The first item of an ordered list.
+2. The second item with longer text that should wrap onto the next line while keeping the correct left indent from the marker.
+   - A nested bulleted list.
+   - The second nested item with `inline code` and **bold emphasis**.
+     1. The third level of nesting (ordered).
+     2. Another deeply nested item.
+3. The third item of the main list.
 
-> Многострочная цитата с вложенными элементами:
+#### Checkboxes (GFM Task Lists)
+
+- [x] Set up the base typography
+- [x] Add CSS variables for colors
+- [ ] Check how the checkboxes render and remove their default list bullets (`list-style: none`)
+
+---
+
+### Blockquotes
+
+> A regular single-line quote. A good test for the left accent border and the background fill (`--bg-sunken`).
+
+> A multi-line quote with nested elements:
 >
-> - Внутри цитаты может быть список.
-> - И даже **выделенный текст** со [ссылкой](https://example.com).
+> - A quote can contain a list.
+> - And even **highlighted text** with a [link](https://example.com).
 >
-> > Вложенная цитата второго уровня для проверки отступов.
+> > A second-level nested quote to check the indentation.
 
 ---
 
-### Блоки кода (Code Blocks)
+### Code Blocks
 
-Короткий блок с подсветкой синтаксиса:
+A short block with syntax highlighting:
 
 ```javascript
 function greet(name) {
@@ -60,7 +60,7 @@ function greet(name) {
 }
 ```
 
-Блок с очень длинной строкой без переносов (проверка горизонтального скролла `overflow-x: auto`, чтобы блок не ломал ширину всей страницы):
+A block with a very long line without wrapping (checking the `overflow-x: auto` horizontal scroll so the block does not break the width of the whole page):
 
 ```bash
 curl -X POST "https://example.com" -H "Authorization: Bearer super_secret_token_that_should_trigger_horizontal_scroll_on_mobile_screens" -d '{"env":"production"}'
@@ -68,20 +68,24 @@ curl -X POST "https://example.com" -H "Authorization: Bearer super_secret_token_
 
 ---
 
-### Таблицы (GFM Tables)
+### Tables (GFM Tables)
 
-| Левое выравнивание | По центру | Правое выравнивание | Длинный контент в ячейке                                                           |
-| :----------------- | :-------: | ------------------: | :--------------------------------------------------------------------------------- |
-| Ячейка 1           |  `code`   |             1 250 ₽ | Проверка того, как таблица ведет себя при большом объеме текста в одной из колонок |
-| **Жирный текст**   | _Курсив_  |            45 000 ₽ | [Ссылка внутри таблицы](https://example.com)                                       |
-| Ячейка 3           |     —     |               990 ₽ | Обычный текст                                                                      |
+| Left alignment | Centered | Right alignment | Long content in a cell                                                           |
+| :------------- | :------: | --------------: | :------------------------------------------------------------------------------- |
+| Cell 1         |  `code`  |         1 250 ₽ | Checking how the table behaves with a large amount of text in one of its columns |
+| **Bold text**  | _Italic_ |        45 000 ₽ | [Link inside a table](https://example.com)                                       |
+| Cell 3         |    —     |           990 ₽ | Regular text                                                                     |
 
 ---
 
-### Изображения
+### Image
 
-![Заглушка для проверки адаптивности картинок](https://placehold.co)
+![City buildings](./public/city.jpg)
 
-_Подпись под картинкой курсивом — частый паттерн в статьях._
+_An italic caption under the picture — a common pattern in articles._
 
-[^1]: Текст сноски в самом низу документа для проверки якорей и мелкого текста.
+### Small image
+
+![Landscape](./public/landscape_thumbnail.jpg)
+
+[^1]: Footnote text at the very bottom of the document to check anchors and small text.

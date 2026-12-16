@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "preparing": "npm i --no-save ../../krutoo-showcase-0.0.0.tgz",
+    "preparing": "npm i --no-save --no-audit --no-fund ../krutoo-showcase-0.0.0.tgz",
     "check": "tsc -p . --noEmit",
     "dev": "vite",
     "build": "tsc -b && vite build",

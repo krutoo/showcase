@@ -1,0 +1,39 @@
+import type { CSSProperties, HTMLAttributes } from 'react';
+
+export interface StoryLayoutProps extends HTMLAttributes<HTMLDivElement> {
+  variant?: 'fullscreen' | 'padded' | 'reading';
+}
+
+// IMPORTANT: inline styles because also used in SandboxApp
+const styles = {
+  fullscreen: {
+    margin: 0,
+    padding: 0,
+  } satisfies CSSProperties,
+
+  padded: {
+    margin: 0,
+    padding: '2rem',
+  } satisfies CSSProperties,
+
+  reading: {
+    width: 'var(--showcase-ui-mdx-layout-width, 1024px)',
+    maxWidth: '100%',
+    marginLeft: 'auto',
+    marginRight: 'auto',
+    padding: '2rem',
+  } satisfies CSSProperties,
+} as const;
+
+export function StoryLayout({ variant, style, children, ...restProps }: StoryLayoutProps) {
+  const rootStyle = {
+    ...(variant && styles[variant]),
+    ...style,
+  };
+
+  return (
+    <div style={rootStyle} {...restProps}>
+      {children}
+    </div>
+  );
+}

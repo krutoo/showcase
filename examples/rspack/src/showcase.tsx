@@ -8,18 +8,17 @@ import {
 } from '@krutoo/showcase/runtime-showcase';
 import foundStories from '#found-stories';
 import './reset.css';
-import '@krutoo/showcase/integrations-shiki.css';
 import '@krutoo/showcase/showcase.css';
 
 const { validStories } = filterValidStories(foundStories);
 
-const components = {
+const showcaseComponents = {
   ...DefaultComponents,
   CodeBlock,
 };
 
 createRoot(document.querySelector('#root')!).render(
-  <ComponentRegistryContext value={components}>
+  <ComponentRegistryContext value={showcaseComponents}>
     <ShowcaseApp
       stories={validStories}
       title='Rspack example'

@@ -1,1 +1,3 @@
-export { type CodeBlockProps, CodeBlock } from './code-block';
+export type { CodeBlockProps } from './types';
+export { CodeBlock } from './code-block';
+export { CodeBlockContext, type CodeBlockContextValue } from './context';

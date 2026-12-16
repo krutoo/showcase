@@ -8,8 +8,9 @@ export class StoryService {
     this.data = data;
   }
 
-  getViewMode(): 'story' | 'page' {
-    return this.data.ext.includes('md') ? 'page' : 'story';
+  getViewMode(): 'playground' | 'article' {
+    // выводить story-ui (source-code, Открыть в новой вкладке и тд) или нет
+    return this.data.ext.includes('md') ? 'article' : 'playground';
   }
 
   isMenuItemHidden(): boolean {
@@ -31,8 +32,14 @@ export class StoryService {
     );
   }
 
-  getLayout(): 'padded' | 'fullscreen' {
-    return this.data.meta?.parameters?.layout ?? this.data.metaJson?.parameters?.layout ?? 'padded';
+  getLayout(): 'padded' | 'fullscreen' | 'reading' {
+    const defined = this.data.meta?.parameters?.layout ?? this.data.metaJson?.parameters?.layout;
+
+    if (defined) {
+      return defined;
+    }
+
+    return this.getViewMode() === 'article' ? 'reading' : 'padded';
   }
 
   isAsideEnabled(): boolean {
@@ -47,13 +54,6 @@ export class StoryService {
     return (
       Boolean(this.data?.meta?.parameters?.sources ?? true) ||
       Boolean(this.data?.metaJson?.parameters?.sources ?? true)
-    );
-  }
-
-  isFullscreen(): boolean {
-    return (
-      this.data.meta?.parameters?.layout === 'fullscreen' ||
-      this.data.metaJson?.parameters?.layout === 'fullscreen'
     );
   }
 

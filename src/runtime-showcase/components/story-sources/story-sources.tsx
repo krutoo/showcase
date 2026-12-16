@@ -16,7 +16,10 @@ export function StorySources({ story, className }: StorySourcesProps): ReactNode
   const [sourceIndex, setSourceIndex] = useState(-1);
   const [source, setSource] = useState(story.source);
 
-  const lang = sourceIndex === -1 ? story.ext : story.extraSources[sourceIndex]?.ext;
+  const lang = (sourceIndex === -1 ? story.ext : story.extraSources[sourceIndex]?.ext)?.replace(
+    /^\./,
+    '',
+  );
 
   useEffect(() => {
     setSource(story.source);
@@ -50,8 +53,10 @@ export function StorySources({ story, className }: StorySourcesProps): ReactNode
           ))}
         </div>
       </PlateHeader>
-      <PlateBody padding='unset'>
-        <CodeBlock lang={lang}>{source}</CodeBlock>
+      <PlateBody className={styles.source}>
+        <CodeBlock lang={lang} background='unset'>
+          <code>{source}</code>
+        </CodeBlock>
       </PlateBody>
     </Plate>
   );

@@ -31,7 +31,7 @@ export const StoryMetaSchema = z.object({
   parameters: z.optional(
     z.object({
       /** Define layout styles of story container element (currently body). */
-      layout: z.optional(z.enum(['padded', 'fullscreen'])),
+      layout: z.optional(z.enum(['padded', 'fullscreen', 'reading'])),
 
       /** Is aside on desktop enabled. */
       asideEnabled: z.optional(z.boolean()),
