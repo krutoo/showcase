@@ -23,7 +23,12 @@ export {
 } from './utils/routing';
 
 // Component registry
-export { ComponentRegistryContext, DefaultComponents } from './context/component-registry';
+export {
+  ComponentsProvider,
+  useComponents,
+  DefaultComponents,
+  ComponentRegistryContext,
+} from './context/component-registry';
 
 // Menu
 export { getMenuItems } from './utils/menu';

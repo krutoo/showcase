@@ -13,7 +13,7 @@ export function Logo(): ReactNode {
   const src = colorScheme === 'dark' ? (logoSrc?.dark ?? logoSrc?.light) : logoSrc?.light;
 
   return (
-    <Link className={styles.root} href={pathnameToUrl(defaultStory.pathname)}>
+    <Link variant='subtle' className={styles.root} href={pathnameToUrl(defaultStory.pathname)}>
       {src && <img className={styles.logo} alt='logo' src={src} />}
       {title}
     </Link>

@@ -1,4 +1,4 @@
-import { type ReactNode, useContext, useState } from 'react';
+import { type MouseEvent, type ReactNode, useContext, useState } from 'react';
 import classNames from 'classnames';
 import type { StoryService } from '#runtime';
 import { ShowcaseContext } from '../../context/showcase';
@@ -24,23 +24,22 @@ export function StoryViewer({ story }: StoryViewerProps): ReactNode {
     return <StoryArticleView story={story} />;
   }
 
+  const handleToggleSource = (event: MouseEvent) => {
+    event.preventDefault();
+    setSourcesOpen(a => !a);
+  };
+
   return (
     <div className={styles.root}>
       <Plate className={classNames(styles.main, sourcesEnabled && sourcesOpen && styles.detailed)}>
         <PlateHeader>
           <div className={styles.controls}>
-            <Link href={sandboxUrl} target='_blank'>
+            <Link variant='subtle' href={sandboxUrl} target='_blank'>
               Open in new tab
             </Link>
 
             {sourcesEnabled && (
-              <Link
-                href='#'
-                onClick={event => {
-                  event.preventDefault();
-                  setSourcesOpen(a => !a);
-                }}
-              >
+              <Link variant='subtle' href='#' onClick={handleToggleSource}>
                 {sourcesOpen ? 'Hide source' : 'Show source'}
               </Link>
             )}

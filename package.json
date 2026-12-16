@@ -78,6 +78,9 @@
     "README.md"
   ],
   "exports": {
+    ".": "./dist/runtime-showcase/index.js",
+    "./styles.css": "./css/showcase.css",
+    "./sandbox": "./dist/runtime-sandbox/index.js",
     "./core": "./dist/core/index.js",
     "./build": "./dist/build/index.js",
     "./runtime": "./dist/runtime/index.js",

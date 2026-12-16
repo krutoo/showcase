@@ -1,9 +1,9 @@
-.link {
+.subtle {
   box-sizing: border-box;
-  color: var(--showcase-ui-link-text, #222);
+  color: var(--showcase-ui-text-primary, #111);
   text-decoration: none;
 }
 
-.link:hover {
-  color: var(--showcase-ui-link-text-hover, var(--showcase-ui-link-text, #555));
+.subtle:hover {
+  color: var(--showcase-ui-text-secondary, #777);
 }
