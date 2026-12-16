@@ -4,7 +4,7 @@
   "private": true,
   "version": "0.0.0",
   "scripts": {
-    "preparing": "npm i --no-save ../krutoo-showcase-0.0.0.tgz",
+    "preparing": "npm i --no-save --no-audit --no-fund ../krutoo-showcase-0.0.0.tgz",
     "check": "tsc -p . --noEmit",
     "dev": "rspack dev",
     "build": "rspack build"

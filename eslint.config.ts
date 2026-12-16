@@ -1,122 +1,29 @@
-import { fileURLToPath } from 'node:url';
-import { includeIgnoreFile } from '@eslint/compat';
-import pluginJs from '@eslint/js';
-import pluginJSDoc from 'eslint-plugin-jsdoc';
-import pluginReact from 'eslint-plugin-react';
-import pluginReactHooks from 'eslint-plugin-react-hooks';
-import { type Config, defineConfig } from 'eslint/config';
-import globals from 'globals';
-import tseslint from 'typescript-eslint';
+import preset from '@krutoo/presets/eslint';
+import { defineConfig } from 'eslint/config';
 
-const gitignorePath = fileURLToPath(new URL('.gitignore', import.meta.url));
-
-const config: Config[] = defineConfig([
-  // Global ignores
-  includeIgnoreFile(gitignorePath, 'Imported .gitignore patterns'),
+const config = defineConfig([
+  ...preset,
 
   // Basics
   {
-    files: ['**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
-  },
-  {
-    languageOptions: {
-      globals: {
-        ...globals.browser,
-        ...globals.node,
-      },
-    },
-  },
-  pluginJs.configs.recommended,
-  tseslint.configs.recommended,
-  {
     rules: {
-      'object-shorthand': 'error',
-      'no-console': 'error',
-      eqeqeq: 'error',
-      'no-param-reassign': 'error',
       '@typescript-eslint/no-explicit-any': 'off',
-      'no-shadow': 'off',
-      '@typescript-eslint/no-shadow': 'error',
-      '@typescript-eslint/no-empty-object-type': [
-        'error',
-        {
-          allowInterfaces: 'always',
-        },
-      ],
     },
   },
 
   // React
-  pluginReact.configs.flat.recommended!,
-  pluginReact.configs.flat['jsx-runtime']!,
   {
-    settings: {
-      react: {
-        version: 'detect',
-      },
-    },
     rules: {
-      'react/prop-types': 'off',
-      'react/jsx-curly-brace-presence': 'error',
-    },
-  },
+      '@eslint-react/static-components': 'off',
 
-  // React hooks
-  pluginReactHooks.configs.flat.recommended,
-  {
-    rules: {
-      'react-hooks/refs': 'off',
-      'react-hooks/static-components': 'off',
-      'react-hooks/set-state-in-effect': 'off',
-      'react-hooks/rules-of-hooks': 'error',
-      'react-hooks/exhaustive-deps': [
-        'warn',
-        {
-          additionalHooks: '(useIsomorphicLayoutEffect)',
-        },
-      ],
+      // because of support React 17-18
+      '@eslint-react/no-context-provider': 'off',
+      '@eslint-react/no-forward-ref': 'off',
     },
   },
 
   // JSDoc
-  pluginJSDoc.configs['flat/recommended'],
   {
-    rules: {
-      'jsdoc/require-description-complete-sentence': 'warn',
-      'jsdoc/require-param': [
-        'warn',
-        {
-          checkDestructured: false,
-        },
-      ],
-      'jsdoc/check-param-names': [
-        'warn',
-        {
-          checkDestructured: false,
-        },
-      ],
-      'jsdoc/require-param-type': 'off',
-      'jsdoc/require-property-type': 'off',
-      'jsdoc/require-returns-type': 'off',
-      'jsdoc/require-yields-type': 'off',
-      'jsdoc/tag-lines': 'off',
-      'jsdoc/require-jsdoc': 'off',
-    },
-  },
-  {
-    files: ['scripts/**/*.{js,mjs,cjs,ts,jsx,tsx}'],
-    rules: {
-      'jsdoc/require-jsdoc': 'off',
-    },
-  },
-  {
-    files: ['docs/**/*.{js,mjs,cjs,ts,jsx,tsx}'],
-    rules: {
-      'jsdoc/require-jsdoc': 'off',
-    },
-  },
-  {
-    files: ['tests-e2e/**/*.{js,mjs,cjs,ts,jsx,tsx}'],
     rules: {
       'jsdoc/require-jsdoc': 'off',
     },

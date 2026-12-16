@@ -19,3 +19,14 @@
 .tab.active {
   box-shadow: inset 0 -2px 0 0 #1f84db;
 }
+
+.source {
+  font-family:
+    Menlo,
+    Consolas,
+    Monaco,
+    Adwaita Mono,
+    Liberation Mono,
+    Lucida Console,
+    monospace;
+}

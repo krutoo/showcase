@@ -1,27 +1,39 @@
+import { isValidElement } from 'react';
 import { type HighlighterCore, createHighlighterCore } from 'shiki/core';
-import { createJavaScriptRegexEngine } from 'shiki/engine-javascript.mjs';
-import themeGitHubLight from 'shiki/themes/github-light.mjs';
-import themeOneDarkPro from 'shiki/themes/one-dark-pro.mjs';
+import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
+import themeLight from 'shiki/themes/github-light.mjs';
+import themeDark from 'shiki/themes/one-dark-pro.mjs';
+import type { CodeBlockProps } from '../../../../runtime-showcase/components/code-block';
+import type { CodeProps } from './types';
 
 const defaultThemes = {
   light: {
     name: 'github-light',
-    theme: themeGitHubLight,
+    theme: themeLight,
   },
   dark: {
     name: 'one-dark-pro',
-    theme: themeOneDarkPro,
+    theme: themeDark,
   },
 };
 
-export function getHighlighterCore(): Promise<HighlighterCore> {
+export function getDefaultHighlighterCore(): Promise<HighlighterCore> {
   return createHighlighterCore({
     engine: createJavaScriptRegexEngine(),
     langs: [
       // default langs:
+      import('shiki/langs/html.mjs'),
+      import('shiki/langs/md.mjs'),
       import('shiki/langs/mdx.mjs'),
-      import('shiki/langs/tsx.mjs'),
+
+      import('shiki/langs/css.mjs'),
       import('shiki/langs/scss.mjs'),
+
+      import('shiki/langs/js.mjs'),
+      import('shiki/langs/jsx.mjs'),
+      import('shiki/langs/ts.mjs'),
+      import('shiki/langs/tsx.mjs'),
+      import('shiki/langs/json.mjs'),
     ],
     themes: [
       // default themes:
@@ -31,28 +43,37 @@ export function getHighlighterCore(): Promise<HighlighterCore> {
   });
 }
 
-export function getProcessedLang(lang: string): string {
-  // make lang from ext (remove first dot if exist)
-  switch (lang.replace(/^\./, '')) {
-    case 'js':
-    case 'jsx':
-    case 'ts':
-    case 'tsx':
-      return 'tsx';
-
-    case 'css':
-    case 'scss':
-      return 'scss';
-
-    default:
-      return lang;
-  }
-}
-
-export function getDefaultTheme(dark?: boolean): string {
-  if (dark) {
+export function getDefaultTheme({ colorScheme }: { colorScheme?: string }): string {
+  if (colorScheme === 'dark') {
     return defaultThemes.dark.name;
   }
 
   return defaultThemes.light.name;
+}
+
+export function defineSource({
+  children,
+  lang,
+}: Pick<CodeBlockProps, 'children' | 'lang'>): null | { lang: string | undefined; code: string } {
+  // default strategy: children is string with source code
+  if (typeof children === 'string') {
+    return {
+      code: children,
+      lang,
+    };
+  }
+
+  // strategy to make CodeBlock MDX-ready
+  if (
+    isValidElement<CodeProps>(children) &&
+    children.type === 'code' &&
+    typeof children.props.children === 'string'
+  ) {
+    return {
+      code: children.props.children,
+      lang: /^language-(.+)$/g.exec(children.props.className ?? '')?.[1] ?? lang,
+    };
+  }
+
+  return null;
 }

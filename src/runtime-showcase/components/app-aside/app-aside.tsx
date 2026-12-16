@@ -1,5 +1,6 @@
 import { type ReactNode, useContext, useState } from 'react';
 import { useLocation, useMatchMedia, useNavigate } from '@krutoo/utils/react';
+import classNames from 'classnames';
 import {
   ShowcaseContext,
   useCurrentStory,
@@ -10,7 +11,6 @@ import { Input } from '../input';
 import { Aside } from '../layout';
 import { Menu } from '../menu';
 import styles from './app-aside.m.css';
-import classNames from 'classnames';
 
 export function AppAside(): ReactNode {
   const location = useLocation();
@@ -22,7 +22,7 @@ export function AppAside(): ReactNode {
   const [search, setSearch] = useState('');
   const searchResult = useStorySearchResult(search);
   const currentStory = useCurrentStory();
-  const enabled = currentStory?.isAsideEnabled();
+  const enabled = currentStory?.isAsideEnabled() ?? true;
 
   if (mobile || !enabled) {
     return null;

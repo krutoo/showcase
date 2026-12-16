@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { isObject } from '@krutoo/utils';
 import type { EmitStoriesEntrypointConfig, StoryModuleData } from './types';
-import { formatPathname } from './utils';
+import { normalizePathname } from './utils';
 
 interface StoryTemplateProps {
   config: Required<EmitStoriesEntrypointConfig>;
@@ -33,14 +33,18 @@ ${DefaultExport({ config, entries })}
 }
 
 function StoryImport({ config, story, index }: StoryTemplateProps) {
-  const importPath = formatPathname(path.relative(path.dirname(config.filename), story.filename));
+  const importPath = normalizePathname(
+    path.relative(path.dirname(config.filename), story.filename),
+  );
 
   return `import * as Story${index} from '${importPath}';`;
 }
 
 function StorySourceImport({ config, story, index }: StoryTemplateProps) {
   const { rawImport } = config;
-  const importPath = formatPathname(path.relative(path.dirname(config.filename), story.filename));
+  const importPath = normalizePathname(
+    path.relative(path.dirname(config.filename), story.filename),
+  );
 
   return `import Story${index}Src from '${rawImport({ importPath }).importPath}';`;
 }
@@ -55,7 +59,7 @@ function StoryExtraSourceImports({ config, story, index }: StoryTemplateProps) {
 
   return sources.extraSources
     .map((sourcePath, sourceIndex) => {
-      const importPath = formatPathname(
+      const importPath = normalizePathname(
         path.relative(
           path.dirname(config.filename),
           path.resolve(path.dirname(story.filename), sourcePath),

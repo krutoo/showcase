@@ -2,6 +2,7 @@ import { type ReactNode, useMemo, useRef, useState } from 'react';
 import { useIsomorphicLayoutEffect } from '@krutoo/utils/react';
 import { type StoryModule } from '#core';
 import { StoryService } from '#runtime';
+import { StoryLayout } from '../../runtime-showcase/components/story-layout';
 
 export interface SandboxAppProps {
   stories: StoryModule[];
@@ -49,26 +50,17 @@ export function SandboxApp({
     }
   }, [currentStory]);
 
-  // применяем параметры раскладки
-  useIsomorphicLayoutEffect(() => {
-    const layout = currentStory?.getLayout();
-
-    if (layout === 'padded') {
-      document.body.style.setProperty('padding', '16px');
-    }
-
-    if (layout === 'fullscreen') {
-      document.body.style.setProperty('padding', '0');
-    }
-  }, [currentStory]);
-
   const Component = currentStory?.getComponent();
 
   if (!Component) {
     return null;
   }
 
-  return <Component />;
+  return (
+    <StoryLayout variant={currentStory?.getLayout()}>
+      <Component />
+    </StoryLayout>
+  );
 }
 
 function defaultDefinePathname(): string {

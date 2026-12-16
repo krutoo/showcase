@@ -14,7 +14,7 @@ export interface ShowcaseComponentMap {
   HeaderLogo: ComponentType;
   Main: ComponentType;
   Modals: ComponentType;
-  CodeBlock: ComponentType<{ lang?: string; children?: ReactNode }>;
+  CodeBlock: ComponentType<{ lang?: string; background?: 'unset'; children?: ReactNode }>;
 }
 
 export const DefaultComponents: ShowcaseComponentMap = {

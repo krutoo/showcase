@@ -26,6 +26,8 @@ jobs:
           npm run build
           npm pack
 
+      # docs:
+
       - name: Docs / Install dependencies
         working-directory: ./docs
         run: |
@@ -36,8 +38,37 @@ jobs:
         run: |
           npm run preparing
 
+      - name: Docs / static analysis
+        working-directory: ./docs
+        run: |
+          npm run check
+
       - name: Docs / build
         working-directory: ./docs
+        env:
+          NODE_ENV: development
+        run: |
+          npm run build
+
+      # examples/rspack:
+
+      - name: Examples / Rspack / Install dependencies
+        working-directory: ./examples/rspack
+        run: |
+          npm ci
+
+      - name: Examples / Rspack / Use tarball
+        working-directory: ./examples/rspack
+        run: |
+          npm run preparing
+
+      - name: Examples / Rspack / static analysis
+        working-directory: ./examples/rspack
+        run: |
+          npm run check
+
+      - name: Examples / Rspack / build
+        working-directory: ./examples/rspack
         env:
           NODE_ENV: development
         run: |

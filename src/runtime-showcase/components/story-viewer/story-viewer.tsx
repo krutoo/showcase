@@ -4,7 +4,7 @@ import type { StoryService } from '#runtime';
 import { ShowcaseContext } from '../../context/showcase';
 import { Link } from '../link';
 import { Plate, PlateBody, PlateHeader } from '../plate';
-import { StoryMdxViewer } from '../story-mdx-viewer';
+import { StoryArticleView } from '../story-article-view';
 import { StorySources } from '../story-sources';
 import styles from './story-viewer.m.css';
 
@@ -17,26 +17,23 @@ export function StoryViewer({ story }: StoryViewerProps): ReactNode {
   const { routing } = config;
   const [sourcesOpen, setSourcesOpen] = useState(false);
   const sandboxUrl = routing.getStorySandboxUrl(story.data);
+  const viewMode = story.getViewMode();
+  const sourcesEnabled = story.isSourcesEnabled();
 
-  if (story.getViewMode() === 'page') {
-    return <StoryMdxViewer story={story} />;
+  if (viewMode === 'article') {
+    return <StoryArticleView story={story} />;
   }
 
   return (
     <div className={styles.root}>
-      <Plate
-        className={classNames(
-          styles.main,
-          story.isSourcesEnabled() && sourcesOpen && styles.detailed,
-        )}
-      >
+      <Plate className={classNames(styles.main, sourcesEnabled && sourcesOpen && styles.detailed)}>
         <PlateHeader>
           <div className={styles.controls}>
             <Link href={sandboxUrl} target='_blank'>
               Open in new tab
             </Link>
 
-            {story.isSourcesEnabled() && (
+            {sourcesEnabled && (
               <Link
                 href='#'
                 onClick={event => {
@@ -50,7 +47,7 @@ export function StoryViewer({ story }: StoryViewerProps): ReactNode {
           </div>
         </PlateHeader>
 
-        <PlateBody className={styles.body}>
+        <PlateBody className={styles.body} padding='unset'>
           <iframe
             // ВАЖНО: key нужен чтобы iframe не вызывал popstate у родительского документа
             key={story.data.pathname}
@@ -60,7 +57,7 @@ export function StoryViewer({ story }: StoryViewerProps): ReactNode {
         </PlateBody>
       </Plate>
 
-      {story && story.isSourcesEnabled() && sourcesOpen && (
+      {story && sourcesEnabled && sourcesOpen && (
         <StorySources className={styles.storySources} story={story.data} />
       )}
     </div>

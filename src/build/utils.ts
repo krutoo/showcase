@@ -1,6 +1,11 @@
 import type { EmitStoriesEntrypointConfig } from './types';
 
-/** @internal */
+/**
+ * From given config returns config with all options set.
+ * @param config Optional config.
+ * @returns Config with all fields.
+ * @internal
+ */
 export function validateConfig(
   config: EmitStoriesEntrypointConfig,
 ): Required<EmitStoriesEntrypointConfig> {
@@ -19,7 +24,12 @@ export function validateConfig(
   };
 }
 
-/** @internal */
+/**
+ * Default value for `rawImport` option.
+ * @param moduleData Module.
+ * @returns Raw import data.
+ * @internal
+ */
 export function defaultRawImport(moduleData: { importPath: string }): { importPath: string } {
   return {
     // по умолчанию такой потому что такой поддерживается в Vite, Webpack, Rspack
@@ -29,8 +39,13 @@ export function defaultRawImport(moduleData: { importPath: string }): { importPa
   };
 }
 
-/** @internal */
-export function formatPathname(pathname: string): string {
+/**
+ * Normalizes pathname.
+ * @param pathname Pathname.
+ * @returns Normalized pathname.
+ * @internal
+ */
+export function normalizePathname(pathname: string): string {
   if (pathname === '.' || pathname.startsWith('./') || pathname.startsWith('/')) {
     return pathname;
   }
