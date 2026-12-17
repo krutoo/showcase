@@ -1,0 +1,113 @@
+export const meta = {
+  category: 'Recipes',
+  title: 'Color scheme',
+};
+
+# Color scheme recipes
+
+### 🛠️ Remove flash on page load with SSR/SSG
+
+If you use color schemes and SSR/SSG you might have noticed a flash of the theme upon startup,
+before the JS had loaded.
+
+Because `ShowcaseApp` stores information about chosen color scheme in localStorage by default,
+it cannot define it before init.
+
+For such cases there is a `initColorScheme` function. You need to use this utility function
+in inline script in head of HTML document.
+
+How to use it in runtime:
+
+```ts
+// src/critical.ts
+import { initColorScheme } from '@krutoo/showcase';
+
+initColorScheme({
+  title: '@krutoo/showcase',
+  defaults: true,
+});
+```
+
+Here `title` must be same as `title` in `ShowcaseApp` and `defaults`
+as `colorSchemes.defaults` in `ShowcaseApp`.
+
+---
+
+In your bundler there is many ways to emit code as inline script in head,
+for example this is how it can be achieved in SSG by Rspack:
+
+```ts
+// rspack.config.ts
+export default [
+  {
+    name: 'critical',
+    target: 'web',
+    entry: {
+      index: './src/critical.ts',
+    },
+    output: {
+      path: path.resolve(import.meta.dirname, 'temp/critical'),
+    },
+    devServer: false,
+  },
+
+  // server bundle, here we create HTML-templates for client bundle
+  {
+    name: 'server',
+    target: 'node',
+    dependencies: ['critical'], // dependencies is important
+    entry: {
+      index: './src/server.tsx',
+    },
+    plugins: [
+      // ...plugin to run this code after emit
+    ],
+  },
+
+  // client bundle, here we just use our templates with inlined critical script
+  {
+    name: 'client',
+    target: 'web',
+    dependencies: ['server'], // dependencies is important
+    entry: {
+      showcase: './src/showcase.tsx',
+      sandbox: './src/sandbox.tsx',
+    },
+    plugins: [
+      // ...plugins to emit html file from templates provided by server
+    ],
+  },
+];
+```
+
+Then in server code you need to inject script to HTML-templates:
+
+```tsx
+// src/server.tsx
+import fs from 'node:fs/promises';
+import { dirname, join, resolve } from 'node:path';
+import { renderToString } from 'react-dom/server';
+import { ShowcaseApp } from '@krutoo/showcase';
+import { filterValidStories } from '@krutoo/showcase/runtime';
+import { Helmet } from '#components/helmet';
+import foundStories from '#found-stories';
+import './reset.css';
+import './showcase.css';
+
+const critical = await fs.readFile(resolve(process.cwd(), './temp/critical/index.js'), 'utf-8');
+
+const { validStories } = filterValidStories(foundStories);
+
+for (const item of validStories) {
+  const outputPath = join(import.meta.env.TEMPLATES_DIR, `.${item.pathname}.html`);
+
+  const markup = `<!doctype html>${renderToString(
+    <Helmet headScript={critical}>
+      <ShowcaseApp />
+    </Helmet>,
+  )}`;
+
+  await fs.mkdir(dirname(outputPath), { recursive: true });
+  await fs.writeFile(outputPath, markup);
+}
+```

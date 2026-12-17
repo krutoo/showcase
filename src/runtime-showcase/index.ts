@@ -6,6 +6,7 @@ export { type ShowcaseRouting, type StandaloneAppConfig as ShowcaseAppConfig } f
 
 // Color schemes
 export { type ColorSchemesContextValue, ColorSchemesContext } from './context/color-schemes';
+export { initColorScheme } from './utils/init-color-scheme';
 
 // page layout
 export { Layout } from './components/layout';
