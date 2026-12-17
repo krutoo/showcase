@@ -6,7 +6,7 @@ import {
   emitStoriesEntrypoint,
 } from '@krutoo/showcase/build';
 import * as utils from '@krutoo/utils/rspack';
-import type { Configuration } from '@rspack/core';
+import { type Configuration } from '@rspack/core';
 import dotenv from 'dotenv';
 
 if (process.env.NODE_ENV) {
@@ -43,10 +43,36 @@ const watchOptions = {
 
 const config: Configuration[] = [
   {
+    name: 'critical',
+    target: 'web',
+    mode: isProd ? 'production' : 'development',
+    entry: {
+      index: './src/critical.ts',
+    },
+    output: {
+      path: path.resolve(import.meta.dirname, 'temp/critical'),
+      filename: '[name].js',
+      publicPath: process.env.PUBLIC_PATH ?? '/',
+      module: true,
+    },
+    optimization: {
+      minimize: true,
+      splitChunks: false,
+      runtimeChunk: false,
+    },
+    plugins: [
+      //
+      utils.pluginTypeScript(),
+    ],
+    devServer: false,
+    watchOptions,
+  },
+
+  {
     name: 'server',
     target: 'node',
+    dependencies: ['critical'],
     mode: isProd ? 'production' : 'development',
-    watchOptions,
     entry: {
       index: './src/server.tsx',
     },
@@ -97,13 +123,14 @@ const config: Configuration[] = [
         writeToDisk: true,
       },
     },
+    watchOptions,
   },
+
   {
     name: 'client',
     target: 'web',
     mode: isProd ? 'production' : 'development',
     dependencies: ['server'],
-    watchOptions,
     entry: {
       showcase: './src/showcase.tsx',
       sandbox: './src/sandbox.tsx',
@@ -154,6 +181,7 @@ const config: Configuration[] = [
         }),
       ),
     ],
+    watchOptions,
   },
 ];
 

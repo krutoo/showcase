@@ -3,13 +3,13 @@ import classNames from 'classnames';
 import { ColorSchemesContext } from '../../context/color-schemes';
 import { ComponentRegistryContext } from '../../context/component-registry';
 import { Layout } from '../layout';
-import { useColorSchemeState } from './use-color-scheme-state';
+import { useColorSchemeRoot } from './hooks';
 import styles from './app.m.css';
 
 export function App(): ReactNode {
   const { Header, Aside, Main, Modals } = useContext(ComponentRegistryContext);
 
-  const { colorScheme, toggleColorScheme, props } = useColorSchemeState({
+  const { colorScheme, toggleColorScheme, props } = useColorSchemeRoot({
     classes: {
       dark: styles[`default-color-scheme-dark`],
       light: styles[`default-color-scheme-light`],
