@@ -42,8 +42,16 @@ export default defineConfig(async () => {
 });
 ```
 
-Also, during using Vite, you also need to provide option `defineStoryUrl` to `ShowcaseApp` according to Vite configuration:
+### Vite routing specific
+
+Also, during using Vite, you also need to provide special routing configuration:
 
 ```jsx
-<ShowcaseApp defineStoryUrl={story => `sandbox/?path=${story.pathname}`} />
+import { QueryRouting, ShowcaseApp } from '@krutoo/showcase';
+
+const routing = new QueryRouting({
+  sandboxPathname: './sandbox/',
+});
+
+<ShowcaseApp routing={routing} {...restOfYourConfig} />;
 ```

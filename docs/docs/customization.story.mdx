@@ -1,7 +1,6 @@
 export const meta = {
-  category: 'Showcase',
   title: 'Customization',
-  menuPriority: -1,
+  menuPriority: 700,
 };
 
 # Showcase UI customization
@@ -10,7 +9,7 @@ Technically, you can write a complete showcase page from scratch by yourself usi
 
 However, builtin component `ShowcaseApp` provides abilities to customization via JS and CSS.
 
-## CSS-variables
+## Theming via CSS
 
 Here is the list of css custom properties you can use to customize showcase UI. The name is pretty intuitive.
 
@@ -27,10 +26,6 @@ Here is the list of css custom properties you can use to customize showcase UI. 
 
 # borders:
 --showcase-ui-border-primary
-
-# links:
---showcase-ui-link-text
---showcase-ui-link-text-hover
 
 # code blocks:
 --showcase-ui-code-block-font-size
@@ -53,19 +48,9 @@ Here is the list of css custom properties you can use to customize showcase UI. 
 --showcase-ui-menuitem-text-active
 --showcase-ui-menuitem-text-hover
 
-# scrollbars
+# scrollbars:
 --showcase-ui-scrollbar-thumb
 --showcase-ui-scrollbar-track
-
-# MDX block quotes:
---showcase-ui-mdx-blockquote-accent
---showcase-ui-mdx-blockquote-cite
---showcase-ui-mdx-blockquote-text
-
-# MDX codeblocks:
---showcase-ui-mdx-codeblock-bg
---showcase-ui-mdx-codeblock-border
---showcase-ui-mdx-layout-width
 
 ```
 
@@ -75,20 +60,15 @@ Here is the list of css custom properties you can use to customize showcase UI. 
 
 You can replace some parts of Showcase' default UI using "Component registry".
 
-Next example shows how to replace customize header adding some content inside it:
+Next example shows how to define custom header adding some content inside it:
 
-```tsx
-import {
-  ComponentRegistryContext,
-  DefaultComponents,
-  Layout,
-  ShowcaseApp,
-} from '@krutoo/showcase/runtime-showcase';
+```jsx
+import { ComponentsProvider, Layout, ShowcaseApp, useComponents } from '@krutoo/showcase';
 
 // first we define custom header component
 function CustomHeader() {
   // we will use builtin components for logo and links
-  const { HeaderLogo, HeaderLinks } = useContext(ComponentRegistryContext);
+  const { HeaderLogo, HeaderLinks } = useComponents();
 
   return (
     <Layout.Header>
@@ -102,17 +82,16 @@ function CustomHeader() {
 }
 
 // we define our custom components map
-const ShowcaseComponents = {
-  ...DefaultComponents,
+const components = {
   Header: CustomHeader,
 };
 
 export function App() {
   return (
-    // finally we need to provide components to ShowcaseApp
-    <ComponentRegistryContext value={ShowcaseComponents}>
+    // finally we need to provide components
+    <ComponentsProvider components={components}>
       <ShowcaseApp {...yourConfigHere} />
-    </ComponentRegistryContext>
+    </ComponentsProvider>
   );
 }
 ```
@@ -140,35 +119,6 @@ How to use layout components:
   <Layout.Aside>{/* Aside content */}</Layout.Aside>
   <Layout.Main>{/* Main content */}</Layout.Main>
 </Layout.Root>
-```
-
-## Integrations
-
-Currently there is single integration - `shiki` based `CodeBlock` component.
-Default component has no syntax highlighting so this integration does.
-
-You can use it through `ComponentRegistryContext`:
-
-```tsx
-import { CodeBlock } from '@krutoo/showcase/integrations-shiki';
-import {
-  ComponentRegistryContext,
-  DefaultComponents,
-  ShowcaseApp,
-} from '@krutoo/showcase/runtime-showcase';
-
-const ShowcaseComponents = {
-  ...DefaultComponents,
-  CodeBlock,
-};
-
-export function App() {
-  return (
-    <ComponentRegistryContext value={ShowcaseComponents}>
-      <ShowcaseApp {...yourConfigHere} />
-    </ComponentRegistryContext>
-  );
-}
 ```
 
 ## Routing

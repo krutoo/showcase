@@ -1,0 +1,93 @@
+export const meta = {
+  category: 'Integrations',
+  title: 'Shiki',
+};
+
+## Integrations: `shiki`
+
+Currently there is single integration - `shiki` based `CodeBlock` component.
+Default component has no syntax highlighting so this integration does.
+
+You can use it through `ComponentRegistryContext`:
+
+```tsx
+import { ComponentsProvider, ShowcaseApp } from '@krutoo/showcase';
+import { CodeBlock } from '@krutoo/showcase/integrations-shiki';
+
+const components = {
+  CodeBlock,
+};
+
+export function App() {
+  return (
+    <ComponentsProvider components={components}>
+      <ShowcaseApp {...yourConfigHere} />
+    </ComponentsProvider>
+  );
+}
+```
+
+### Using as `pre` in MDX
+
+`CodeBlock` is ready to use as `pre` for `@mdx-js/react`:
+
+```tsx
+import { ShowcaseApp } from '@krutoo/showcase';
+import { CodeBlock } from '@krutoo/showcase/integrations-shiki';
+import { MDXProvider } from '@mdx-js/react';
+
+const mdxComponents = {
+  pre: CodeBlock,
+};
+
+export function App() {
+  return (
+    <MDXProvider components={mdxComponents}>
+      <ShowcaseApp {...yourConfigHere} />
+    </MDXProvider>
+  );
+}
+```
+
+### Customize supported langs and themes
+
+By default `CodeBlock` supports only several langs (HTML, JS, CSS etc.)
+and two default themes for light and dark color scheme.
+
+You can configure CodeBlock with your own highlighter from `shiki` trough `CodeBlockContext`.
+For example, next we will use `shiki/bundle/web`:
+
+```tsx
+import { ComponentsProvider, ShowcaseApp } from '@krutoo/showcase';
+import {
+  CodeBlock,
+  CodeBlockContext,
+  type CodeBlockContextValue,
+} from '@krutoo/showcase/integrations-shiki';
+import { createHighlighter } from 'shiki/bundle/web';
+
+const components = {
+  ...DefaultComponents,
+  CodeBlock,
+};
+
+const codeBlockContext: CodeBlockContextValue = {
+  highlighter: await createHighlighter({
+    langs: ['vue', 'svelte', 'yaml', 'toml'],
+    themes: ['catpuccin-latte', 'everforest-dark'],
+  }),
+  theme(ctx) {
+    return ctx.colorScheme === 'dark' ? 'everforest-dark' : 'catpuccin-latte';
+  },
+};
+
+export function App() {
+  return (
+    <ComponentsProvider components={components}>
+      <CodeBlockContext value={codeBlockContext}>
+        <ShowcaseApp {...yourConfigHere} />
+      </CodeBlockContext>
+    </ComponentsProvider>
+  );
+}
+```
