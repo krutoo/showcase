@@ -1,14 +1,10 @@
 import { createRoot } from 'react-dom/client';
+import { ComponentRegistryContext, DefaultComponents, ShowcaseApp } from '@krutoo/showcase';
 import { CodeBlock } from '@krutoo/showcase/integrations-shiki';
 import { filterValidStories } from '@krutoo/showcase/runtime';
-import {
-  ComponentRegistryContext,
-  DefaultComponents,
-  ShowcaseApp,
-} from '@krutoo/showcase/runtime-showcase';
 import foundStories from '#found-stories';
 import './reset.css';
-import '@krutoo/showcase/showcase.css';
+import '@krutoo/showcase/styles.css';
 
 const { validStories } = filterValidStories(foundStories);
 

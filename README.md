@@ -140,7 +140,7 @@ Create sandbox entrypoint in your project, for example in `./src/sandbox.jsx`:
 ```jsx
 import { createRoot } from 'react-dom/client';
 import { filterValidStories } from '@krutoo/showcase/runtime';
-import { SandboxApp } from '@krutoo/showcase/runtime-sandbox';
+import { SandboxApp } from '@krutoo/showcase/sandbox';
 import foundStories from '#found-stories';
 
 // render your current story to the root element
@@ -159,10 +159,10 @@ Create showcase entrypoint in your project, for example in `./src/showcase.jsx`:
 
 ```jsx
 import { createRoot } from 'react-dom/client';
+import { ShowcaseApp } from '@krutoo/showcase';
 import { filterValidStories } from '@krutoo/showcase/runtime';
-import { ShowcaseApp } from '@krutoo/showcase/runtime-showcase';
 import foundStories from '#found-stories';
-import '@krutoo/showcase/showcase.css';
+import '@krutoo/showcase/styles.css';
 
 // render documentation app wherever you want
 createRoot(document.getElementById('root')).render(

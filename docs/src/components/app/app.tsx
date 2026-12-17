@@ -1,30 +1,25 @@
+import { ComponentsProvider, Link, PathnameRouting, ShowcaseApp } from '@krutoo/showcase';
 import { CodeBlock } from '@krutoo/showcase/integrations-shiki';
 import { filterValidStories } from '@krutoo/showcase/runtime';
-import {
-  ComponentRegistryContext,
-  DefaultComponents,
-  PathnameRouting,
-  ShowcaseApp,
-} from '@krutoo/showcase/runtime-showcase';
 import type { Router } from '@krutoo/utils/router';
 import { MDXProvider } from '@mdx-js/react';
 import foundStories from '#found-stories';
 import { withPublicPath } from '../../utils';
-import '@krutoo/showcase/showcase.css';
+import '@krutoo/showcase/styles.css';
 
-const MdxComponents = {
+const mdxComponents = {
+  a: Link,
   pre: CodeBlock,
 };
 
-const ShowcaseComponents = {
-  ...DefaultComponents,
+const showcaseComponents = {
   CodeBlock,
 };
 
 export function App({ router }: { router?: Router }) {
   return (
-    <MDXProvider components={MdxComponents}>
-      <ComponentRegistryContext value={ShowcaseComponents}>
+    <MDXProvider components={mdxComponents}>
+      <ComponentsProvider components={showcaseComponents}>
         <ShowcaseApp
           stories={filterValidStories(foundStories).validStories}
           title='@krutoo/showcase'
@@ -53,7 +48,7 @@ export function App({ router }: { router?: Router }) {
           router={router}
           routing={new PathnameRouting({ publicPath: import.meta.env.PUBLIC_PATH })}
         />
-      </ComponentRegistryContext>
+      </ComponentsProvider>
     </MDXProvider>
   );
 }
