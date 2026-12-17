@@ -116,4 +116,17 @@ export default {
     hot: false,
     liveReload: true,
   },
+  watchOptions: {
+    ignored: entry => {
+      if (entry.includes('.git')) {
+        return true;
+      }
+
+      if (entry.includes('node_modules')) {
+        return !entry.includes('@krutoo/showcase');
+      }
+
+      return false;
+    },
+  },
 } satisfies Configuration;

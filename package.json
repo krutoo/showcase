@@ -15,7 +15,7 @@
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": ">=24.14.0",
+      "version": ">=24.22.0",
       "onFail": "error"
     },
     "packageManager": {
@@ -28,7 +28,8 @@
     "check": "tsc -p . --noEmit",
     "lint": "eslint --flag unstable_native_nodejs_ts_config . && prettier . --check && ls-lint",
     "fmt": "prettier . --write",
-    "build": "node scripts/build.ts"
+    "build": "node scripts/build.ts",
+    "watch": "node --watch-path=./src scripts/build.ts"
   },
   "devDependencies": {
     "@babel/cli": "^7.26.4",
@@ -81,13 +82,9 @@
     ".": "./dist/runtime-showcase/index.js",
     "./styles.css": "./css/showcase.css",
     "./sandbox": "./dist/runtime-sandbox/index.js",
+    "./runtime": "./dist/runtime/index.js",
     "./core": "./dist/core/index.js",
     "./build": "./dist/build/index.js",
-    "./runtime": "./dist/runtime/index.js",
-    "./runtime-sandbox": "./dist/runtime-sandbox/index.js",
-    "./runtime-showcase": "./dist/runtime-showcase/index.js",
-    "./runtime-showcase/styles.css": "./css/showcase.css",
-    "./showcase.css": "./css/showcase.css",
     "./integrations-shiki": "./dist/integrations/shiki/index.js"
   },
   "sideEffects": [

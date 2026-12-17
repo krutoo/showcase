@@ -27,11 +27,26 @@ const storiesConfig: EmitStoriesEntrypointConfig = {
 
 await emitStoriesEntrypoint(storiesConfig);
 
+const watchOptions = {
+  ignored: (entry: string): boolean => {
+    if (entry.includes('.git')) {
+      return true;
+    }
+
+    if (entry.includes('node_modules')) {
+      return !entry.includes('@krutoo/showcase');
+    }
+
+    return false;
+  },
+};
+
 const config: Configuration[] = [
   {
     name: 'server',
     target: 'node',
     mode: isProd ? 'production' : 'development',
+    watchOptions,
     entry: {
       index: './src/server.tsx',
     },
@@ -88,6 +103,7 @@ const config: Configuration[] = [
     target: 'web',
     mode: isProd ? 'production' : 'development',
     dependencies: ['server'],
+    watchOptions,
     entry: {
       showcase: './src/showcase.tsx',
       sandbox: './src/sandbox.tsx',

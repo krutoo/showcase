@@ -1,9 +1,9 @@
 import { createRoot } from 'react-dom/client';
+import { QueryRouting, ShowcaseApp } from '@krutoo/showcase';
 import { filterValidStories } from '@krutoo/showcase/runtime';
-import { QueryRouting, ShowcaseApp } from '@krutoo/showcase/runtime-showcase';
 import foundStories from '#found-stories';
 import './reset.css';
-import '@krutoo/showcase/showcase.css';
+import '@krutoo/showcase/styles.css';
 
 const { validStories } = filterValidStories(foundStories);
 

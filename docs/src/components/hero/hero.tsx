@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { ColorSchemesContext, Link, RoutingContext } from '@krutoo/showcase/runtime-showcase';
+import { ColorSchemesContext, Link, RoutingContext } from '@krutoo/showcase';
 import classNames from 'classnames';
 import { withPublicPath } from '../../utils';
 import styles from './hero.m.css';
