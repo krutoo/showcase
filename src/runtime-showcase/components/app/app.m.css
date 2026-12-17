@@ -6,13 +6,18 @@
 .default-color-scheme-dark {
   /* background */
   --showcase-ui-bg-primary: #1e2227;
+  --showcase-ui-bg-secondary: #282c34;
   --showcase-ui-bg-canvas: #191b20;
 
   /* text */
   --showcase-ui-text-primary: #f0f0f0;
+  --showcase-ui-text-secondary: #9cacbc;
 
   /* border */
-  --showcase-ui-border-primary: #2c313a;
+  --showcase-ui-border-primary: #363d48;
+
+  /* accent */
+  --showcase-ui-accent-primary: #61afef;
 
   /* input */
   --showcase-ui-input-text: #fff;
@@ -21,14 +26,10 @@
   --showcase-ui-input-border: #4b525c;
   --showcase-ui-input-border-focus: #9cacbc;
 
-  /* link */
-  --showcase-ui-link-text: #9cacbc;
-  --showcase-ui-link-text-hover: #fff;
-
   /* menu */
   --showcase-ui-menuitem-text: #abb2bf;
-  --showcase-ui-menuitem-text-hover: var(--showcase-ui-link-text);
-  --showcase-ui-menuitem-text-active: var(--showcase-ui-link-text);
+  --showcase-ui-menuitem-text-hover: #9cacbc;
+  --showcase-ui-menuitem-text-active: #9cacbc;
   --showcase-ui-menuitem-bg: transparent;
   --showcase-ui-menuitem-bg-hover: #2c313a;
   --showcase-ui-menuitem-bg-active: #323842;
@@ -36,17 +37,9 @@
   /* scrollbar */
   --showcase-ui-scrollbar-thumb: #4b525c;
   --showcase-ui-scrollbar-track: transparent;
-
-  /* mdx codeblock */
-  --showcase-ui-mdx-codeblock-bg: #2e3440;
-  --showcase-ui-mdx-codeblock-border: #4c566a;
-
-  /* mdx blockquote */
-  --showcase-ui-mdx-blockquote-text: #9cacbc;
-  --showcase-ui-mdx-blockquote-accent: #566176;
 }
 
 .root {
   background: var(--showcase-ui-bg-primary, #fff);
-  color: var(--showcase-ui-text-primary, #222);
+  color: var(--showcase-ui-text-primary, #111);
 }

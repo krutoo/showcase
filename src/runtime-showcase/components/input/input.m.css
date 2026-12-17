@@ -8,7 +8,7 @@ input.input {
   background: var(--showcase-ui-input-bg, #fff);
 }
 
-inout.input::placeholder {
+input.input::placeholder {
   color: var(--showcase-ui-input-placeholder-text, #555);
 }
 
