@@ -57,7 +57,7 @@
   min-height: 100%;
   overflow: hidden;
   background: var(--showcase-ui-bg-primary, none);
-  color: var(--showcase-ui-text-primary, inherit);
+  color: var(--showcase-ui-text-primary, #111);
 }
 
 /* preset: "fixed nav" (fixed header and sidebar) */
