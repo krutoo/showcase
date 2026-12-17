@@ -17,7 +17,7 @@ const styles = {
   } satisfies CSSProperties,
 
   reading: {
-    width: 'var(--showcase-ui-mdx-layout-width, 1024px)',
+    width: 'var(--showcase-ui-layout-reading-width, 1024px)',
     maxWidth: '100%',
     marginLeft: 'auto',
     marginRight: 'auto',

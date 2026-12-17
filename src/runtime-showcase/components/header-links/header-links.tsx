@@ -18,7 +18,7 @@ export function HeaderButtons(): ReactNode {
       {!mobile && (
         <>
           {headerLinks?.map((item, index) => (
-            <Link key={index} href={item.href} target='_blank'>
+            <Link key={index} variant='subtle' href={item.href} target='_blank'>
               {item.name}
             </Link>
           ))}

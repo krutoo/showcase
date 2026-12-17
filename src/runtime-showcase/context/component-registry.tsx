@@ -1,4 +1,12 @@
-import { type ComponentType, type Context, type ReactNode, createContext } from 'react';
+import {
+  type ComponentType,
+  type Context,
+  type ReactNode,
+  createContext,
+  useContext,
+  useMemo,
+} from 'react';
+import { useShallowMemo } from '@krutoo/utils/react';
 import { AppAside } from '../components/app-aside';
 import { AppHeader } from '../components/app-header';
 import { AppMain } from '../components/app-main';
@@ -34,3 +42,28 @@ export const ComponentRegistryContext: Context<ShowcaseComponentMap> =
   createContext<ShowcaseComponentMap>(DefaultComponents);
 
 ComponentRegistryContext.displayName = 'ComponentRegistryContext';
+
+export function ComponentsProvider({
+  components,
+  children,
+}: {
+  components: Partial<ShowcaseComponentMap>;
+  children?: ReactNode;
+}): ReactNode {
+  const stableComponents = useShallowMemo(components);
+
+  const value = useMemo<ShowcaseComponentMap>(() => {
+    return {
+      ...DefaultComponents,
+      ...stableComponents,
+    };
+  }, [stableComponents]);
+
+  return (
+    <ComponentRegistryContext.Provider value={value}>{children}</ComponentRegistryContext.Provider>
+  );
+}
+
+export function useComponents() {
+  return useContext(ComponentRegistryContext);
+}

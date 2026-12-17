@@ -10,8 +10,7 @@ import classNames from 'classnames';
 import styles from './link.m.css';
 
 export interface LinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
-  /** Controls default styles applying. */
-  defaultStyles?: 'unset';
+  variant?: 'subtle';
 }
 
 export function Link({
@@ -20,7 +19,10 @@ export function Link({
   target,
   className,
   onClick,
-  defaultStyles,
+
+  // IMPORTANT: unset by default to easy use as regular link (for example in MDXProvider)
+  variant,
+
   ...restProps
 }: LinkProps): ReactNode {
   const navigate = useNavigate();
@@ -46,19 +48,12 @@ export function Link({
 
   const rootClassName = classNames(
     //
-    defaultStyles !== 'unset' && styles.link,
+    variant === 'subtle' && styles.subtle,
     className,
   );
 
   return (
-    <a
-      href={href}
-      target={target}
-      className={rootClassName}
-      onClick={handleClick}
-      data-kind='Link'
-      {...restProps}
-    >
+    <a href={href} target={target} className={rootClassName} onClick={handleClick} {...restProps}>
       {children}
     </a>
   );
