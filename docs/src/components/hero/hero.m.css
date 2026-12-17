@@ -111,3 +111,16 @@
 .dark .card {
   box-shadow: inset 0 0 0 1px #343a4a;
 }
+
+@media (max-width: 720px) {
+  .cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card {
+    width: max-content;
+    max-width: 100%;
+    flex-grow: 0;
+  }
+}

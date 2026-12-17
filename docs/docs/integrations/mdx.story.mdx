@@ -1,0 +1,37 @@
+export const meta = {
+  category: 'Integrations',
+  title: 'MDX',
+};
+
+## Integrations: MDX
+
+If you configure your build system to support MDX, than you can use MDX-files as story modules.
+
+MDX in many implementations can be configured and you can define how to render headings, paragraphs etc.
+`@krutoo/showcase` provides default styles for raw html markup that your MDX-based story renders.
+
+### `Link`
+
+Also there is a several components that can be used as MDX-components, for example `Link`.
+
+Next code snippet shows how to integrate Link with [`@mdx-js/react`](https://mdxjs.com/packages/react/):
+
+```tsx
+import { Link, ShowcaseApp } from '@krutoo/showcase';
+import { MDXProvider } from '@mdx-js/react';
+
+// define custom components...
+const mdxComponents = {
+  a: Link,
+};
+
+// ...then just wrap ShowcaseApp with MDXProvider
+<MDXProvider components={mdxComponents}>
+  <ShowcaseApp {...yourConfigHere} />
+</MDXProvider>;
+```
+
+#### Why?
+
+`Link` uses inner router implementation, so in MDX you can redirect to other story
+and browser will navigate using client routing instead fully fetch page again.
