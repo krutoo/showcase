@@ -1,4 +1,5 @@
 import type { CSSProperties, HTMLAttributes } from 'react';
+import { useMatchMedia } from '@krutoo/utils/react';
 
 export interface StoryLayoutProps extends HTMLAttributes<HTMLDivElement> {
   variant?: 'fullscreen' | 'padded' | 'reading';
@@ -23,11 +24,27 @@ const styles = {
     marginRight: 'auto',
     padding: '2rem',
   } satisfies CSSProperties,
+
+  readingMobile: {
+    width: 'var(--showcase-ui-layout-reading-width, 1024px)',
+    maxWidth: '100%',
+    marginLeft: 'auto',
+    marginRight: 'auto',
+    padding: '1rem',
+  } satisfies CSSProperties,
 } as const;
 
 export function StoryLayout({ variant, style, children, ...restProps }: StoryLayoutProps) {
+  const mobile = useMatchMedia('(max-width: 600px)');
+
+  let variantStyle = variant && styles[variant];
+
+  if (variant === 'reading' && mobile) {
+    variantStyle = styles.readingMobile;
+  }
+
   const rootStyle = {
-    ...(variant && styles[variant]),
+    ...variantStyle,
     ...style,
   };
 
