@@ -6,11 +6,13 @@
   gap: 32px;
 }
 
-.logo {
+.root .logo {
   max-width: 120px;
   aspect-ratio: 1;
+  margin: 0;
   margin-left: auto;
   margin-right: auto;
+  padding: 0;
   display: block;
   width: 100%;
 }
@@ -25,6 +27,8 @@
 .root h1.title {
   font-size: 36px;
   margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 .root p.subtitle {

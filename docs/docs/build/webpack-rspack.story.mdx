@@ -15,13 +15,8 @@ import { emitStoriesEntrypoint } from '@krutoo/showcase/build';
 
 // before bundling we need to emit stories entrypoint
 await emitStoriesEntrypoint({
-  // emitted file name
   filename: './.generated/found-stories.js',
-
-  // glob pattern for find all story modules
   storiesGlob: './stories/**/*.story.{mdx,tsx}',
-
-  // root of all story modules
   storiesRootDir: './stories/',
 
   // how sources of modules will be imported
@@ -36,7 +31,7 @@ export default {
   },
   resolve: {
     alias: {
-      // alias that we uses in showcase/sandbox
+      // alias we use in entrypoints
       '#found-stories': path.resolve(import.meta.dirname, './.generated/found-stories.js'),
     },
   },

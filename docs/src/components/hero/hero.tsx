@@ -27,7 +27,10 @@ export function Hero() {
       </div>
 
       <div className={styles.buttons}>
-        <Link className={classNames(styles.button, styles.filled)} href={pathnameToUrl('/usage')}>
+        <Link
+          className={classNames(styles.button, styles.filled)}
+          href={pathnameToUrl('/getting-started')}
+        >
           Docs
         </Link>
         <Link
