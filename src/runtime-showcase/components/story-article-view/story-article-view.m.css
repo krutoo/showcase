@@ -125,6 +125,7 @@
 }
 
 :where(.article) code {
+  font-weight: normal;
   font-family:
     Menlo,
     Consolas,
@@ -223,4 +224,10 @@
   display: block;
   margin-top: 1.5em;
   margin-bottom: 1.5em;
+}
+
+@media (max-width: 960px) {
+  :where(.article) pre {
+    font-size: 14px;
+  }
 }
