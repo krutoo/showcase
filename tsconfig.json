@@ -1,14 +1,20 @@
 {
   "extends": ["@krutoo/presets/tsconfig.check.json"],
   "compilerOptions": {
-    "target": "ESNext",
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
     "noUncheckedIndexedAccess": false,
     "isolatedDeclarations": false,
     "paths": {
-      "#core": ["./src/core/index.ts"],
-      "#runtime": ["./src/runtime/index.ts"]
+      "#core": ["./src/core/mod.ts"],
+      "#runtime": ["./src/runtime/mod.ts"],
+      "#showcase/types": ["./src/runtime-showcase/types.ts"],
+      "#showcase/stories": ["./src/runtime-showcase/stories/mod.ts"],
+      "#showcase/components/*": ["./src/runtime-showcase/components/*/mod.ts"],
+      "#showcase/icons": ["./src/runtime-showcase/icons/mod.ts"],
+      "#showcase/component-registry": ["./src/runtime-showcase/component-registry/_mod.ts"],
+      "#showcase/routing": ["./src/runtime-showcase/routing/mod.ts"],
+      "#showcase/menu": ["./src/runtime-showcase/menu/mod.ts"],
+      "#showcase/color-scheme": ["./src/runtime-showcase/color-scheme/mod.ts"],
+      "#showcase/shared/hooks": ["./src/runtime-showcase/shared/hooks.ts"]
     }
   },
   "exclude": ["node_modules", "dist", "docs", "examples"]

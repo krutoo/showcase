@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 import type { StoryService } from '#runtime';
-import { StoryLayout } from '../story-layout';
+import { StoryLayout } from '#showcase/components/story-layout';
 import styles from './story-article-view.m.css';
 
 export interface StoryArticleViewProps {

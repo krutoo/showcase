@@ -1,9 +1,9 @@
 import { type FC, useContext, useMemo } from 'react';
 import classNames from 'classnames';
-import { ColorSchemesContext } from '../../context/color-schemes';
-import { ComponentRegistryContext } from '../../context/component-registry';
-import { Layout } from '../layout';
-import { useColorSchemeRoot } from './hooks';
+import { ColorSchemesContext } from '#showcase/color-scheme';
+import { ComponentRegistryContext } from '#showcase/component-registry';
+import { Layout } from '#showcase/components/layout';
+import { useColorSchemeRoot } from './hooks.ts';
 import styles from './app.m.css';
 
 export const App: FC = () => {

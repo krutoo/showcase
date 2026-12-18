@@ -3,8 +3,7 @@ import { type HighlighterCore, createHighlighterCore } from 'shiki/core';
 import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
 import themeLight from 'shiki/themes/github-light.mjs';
 import themeDark from 'shiki/themes/one-dark-pro.mjs';
-import type { CodeBlockProps } from '../../../../runtime-showcase/components/code-block';
-import type { CodeProps } from './types';
+import type { CodeBlockProps, CodeProps } from './types.ts';
 
 const defaultThemes = {
   light: {

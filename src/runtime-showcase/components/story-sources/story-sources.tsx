@@ -1,8 +1,8 @@
 import { type FC, useContext, useEffect, useState } from 'react';
 import classNames from 'classnames';
 import { type StoryModule } from '#core';
-import { ComponentRegistryContext } from '../../context/component-registry';
-import { Plate, PlateBody, PlateHeader } from '../plate';
+import { ComponentRegistryContext } from '#showcase/component-registry';
+import { Plate, PlateBody, PlateHeader } from '#showcase/components/plate';
 import styles from './story-sources.m.css';
 
 export interface StorySourcesProps {

@@ -1,9 +1,9 @@
 import { type FC, useContext } from 'react';
 import { useMatchMedia } from '@krutoo/utils/react';
-import { ShowcaseContext } from '../../context/showcase';
-import { BurgerMenuSVG } from '../../icons';
-import { ColorSchemeToggle } from '../color-scheme-toggle';
-import { Link } from '../link';
+import { ColorSchemeToggle } from '#showcase/components/color-scheme-toggle';
+import { Link } from '#showcase/components/link';
+import { BurgerMenuSVG } from '#showcase/icons';
+import { ShowcaseContext } from '#showcase/stories';
 import styles from './header-links.m.css';
 
 export const HeaderButtons: FC = () => {

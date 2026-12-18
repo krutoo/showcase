@@ -1,8 +1,8 @@
 import { type FC, useContext } from 'react';
-import { ColorSchemesContext } from '../../context/color-schemes';
-import { RoutingContext } from '../../context/routing';
-import { ShowcaseContext } from '../../context/showcase';
-import { Link } from '../link';
+import { ColorSchemesContext } from '#showcase/color-scheme';
+import { Link } from '#showcase/components/link';
+import { RoutingContext } from '#showcase/routing';
+import { ShowcaseContext } from '#showcase/stories';
 import styles from './logo.m.css';
 
 export const Logo: FC = () => {

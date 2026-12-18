@@ -1,7 +1,7 @@
 import { type FC } from 'react';
 import { useMatchMedia } from '@krutoo/utils/react';
-import { useMainMenu } from '../../context/showcase';
-import { MenuModal } from '../menu-modal';
+import { MenuModal } from '#showcase/components/menu-modal';
+import { useMainMenu } from '#showcase/menu';
 
 export const AppModals: FC = () => {
   const [open, setOpen] = useMainMenu();
