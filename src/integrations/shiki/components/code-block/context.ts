@@ -3,8 +3,14 @@ import type { HighlighterCore } from 'shiki/core';
 import { getDefaultTheme } from './utils';
 
 export interface CodeBlockContextValue {
+  /** Highlighter instance or null. */
   highlighter: null | HighlighterCore;
-  theme: string | ((context: { colorScheme: string | undefined }) => string);
+
+  /** Theme. Object will be interpreted as "dual theme". */
+  theme:
+    | string
+    | Record<string, string>
+    | ((context: { colorScheme: string | undefined }) => string | Record<string, string>);
 }
 
 export const defaultCodeBlockContextValue: CodeBlockContextValue = {
