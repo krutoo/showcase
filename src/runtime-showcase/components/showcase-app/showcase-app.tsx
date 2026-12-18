@@ -1,12 +1,12 @@
-import { type ReactNode } from 'react';
+import type { FC } from 'react';
 import type { StandaloneAppConfig } from '../../types';
 import { App } from '../app';
 import { StandaloneProvider } from '../standalone-provider';
 
-export function ShowcaseApp(props: StandaloneAppConfig): ReactNode {
+export const ShowcaseApp: FC<StandaloneAppConfig> = props => {
   return (
     <StandaloneProvider {...props}>
       <App />
     </StandaloneProvider>
   );
-}
+};

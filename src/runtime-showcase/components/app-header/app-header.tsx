@@ -1,8 +1,8 @@
-import { type ReactNode, useContext } from 'react';
+import { type FC, useContext } from 'react';
 import { ComponentRegistryContext } from '../../context/component-registry';
 import { Header } from '../layout';
 
-export function AppHeader(): ReactNode {
+export const AppHeader: FC = () => {
   const { HeaderLogo, HeaderLinks } = useContext(ComponentRegistryContext);
 
   return (
@@ -11,4 +11,4 @@ export function AppHeader(): ReactNode {
       <HeaderLinks />
     </Header>
   );
-}
+};

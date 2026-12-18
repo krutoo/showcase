@@ -1,4 +1,4 @@
-import { type ReactNode, useMemo, useRef, useState } from 'react';
+import { type FC, useMemo, useRef, useState } from 'react';
 import { useIsomorphicLayoutEffect } from '@krutoo/utils/react';
 import { type StoryModule } from '#core';
 import { StoryService } from '#runtime';
@@ -9,10 +9,10 @@ export interface SandboxAppProps {
   defineStoryPathname?: () => string;
 }
 
-export function SandboxApp({
+export const SandboxApp: FC<SandboxAppProps> = ({
   stories,
   defineStoryPathname = defaultDefinePathname,
-}: SandboxAppProps): ReactNode {
+}) => {
   const [pathname, setPathname] = useState<string | null>(null);
 
   const currentStory = useMemo(() => {
@@ -61,7 +61,7 @@ export function SandboxApp({
       <Component />
     </StoryLayout>
   );
-}
+};
 
 function defaultDefinePathname(): string {
   return new URL(window.location.href).searchParams.get('path') ?? '';

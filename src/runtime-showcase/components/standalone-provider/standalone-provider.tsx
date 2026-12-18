@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useMemo } from 'react';
+import { type FC, type ReactNode, useEffect, useMemo } from 'react';
 import { isObject } from '@krutoo/utils';
 import { RouterContext, useStableCallback } from '@krutoo/utils/react';
 import { BrowserRouter } from '@krutoo/utils/router';
@@ -14,7 +14,7 @@ export interface StandaloneProviderProps extends StandaloneAppConfig {
   children?: ReactNode;
 }
 
-export function StandaloneProvider(props: StandaloneProviderProps): ReactNode {
+export const StandaloneProvider: FC<StandaloneProviderProps> = props => {
   const {
     //
     children,
@@ -129,4 +129,4 @@ export function StandaloneProvider(props: StandaloneProviderProps): ReactNode {
       </RoutingContext.Provider>
     </RouterContext.Provider>
   );
-}
+};

@@ -4,7 +4,7 @@
  * - use default styles from css-variables
  * - routing by router from context if applicable.
  */
-import type { AnchorHTMLAttributes, MouseEvent, ReactNode } from 'react';
+import type { AnchorHTMLAttributes, FC, MouseEvent } from 'react';
 import { useNavigate } from '@krutoo/utils/react';
 import classNames from 'classnames';
 import styles from './link.m.css';
@@ -13,7 +13,7 @@ export interface LinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   variant?: 'subtle';
 }
 
-export function Link({
+export const Link: FC<LinkProps> = ({
   children,
   href,
   target,
@@ -24,7 +24,7 @@ export function Link({
   variant,
 
   ...restProps
-}: LinkProps): ReactNode {
+}) => {
   const navigate = useNavigate();
 
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
@@ -57,4 +57,4 @@ export function Link({
       {children}
     </a>
   );
-}
+};

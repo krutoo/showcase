@@ -1,11 +1,11 @@
-import type { ReactNode } from 'react';
+import type { FC, ReactNode } from 'react';
 
 export interface HelmetProps {
-  children?: ReactNode;
   headScripts?: string[];
+  children?: ReactNode;
 }
 
-export function Helmet({ children, headScripts }: HelmetProps) {
+export const Helmet: FC<HelmetProps> = ({ children, headScripts }) => {
   return (
     <html>
       <head>
@@ -20,4 +20,4 @@ export function Helmet({ children, headScripts }: HelmetProps) {
       <body>{children}</body>
     </html>
   );
-}
+};

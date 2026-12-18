@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactNode } from 'react';
+import type { FC, HTMLAttributes } from 'react';
 import classNames from 'classnames';
 import styles from './layout.m.css';
 
@@ -10,7 +10,7 @@ export interface AsideProps extends HTMLAttributes<HTMLElement> {}
 
 export interface MainProps extends HTMLAttributes<HTMLElement> {}
 
-export function Root({ className, children, ...restProps }: LayoutProps): ReactNode {
+export const Root: FC<LayoutProps> = ({ className, children, ...restProps }) => {
   // currently preset "fixed nav" is always enabled
   // @todo ability to disable preset "fixed nav"
   const rootClassName = classNames(styles.root, styles.presetFixedNav, className);
@@ -20,9 +20,9 @@ export function Root({ className, children, ...restProps }: LayoutProps): ReactN
       {children}
     </div>
   );
-}
+};
 
-export function Header({ className, children, ...restProps }: HeaderProps): ReactNode {
+export const Header: FC<HeaderProps> = ({ className, children, ...restProps }) => {
   const rootClassName = classNames(styles.header, className);
 
   return (
@@ -30,9 +30,9 @@ export function Header({ className, children, ...restProps }: HeaderProps): Reac
       {children}
     </header>
   );
-}
+};
 
-export function Aside({ className, children, ...restProps }: HeaderProps): ReactNode {
+export const Aside: FC<HeaderProps> = ({ className, children, ...restProps }) => {
   const rootClassName = classNames(styles.aside, className);
 
   return (
@@ -40,9 +40,9 @@ export function Aside({ className, children, ...restProps }: HeaderProps): React
       {children}
     </aside>
   );
-}
+};
 
-export function Main({ className, children, ...restProps }: MainProps): ReactNode {
+export const Main: FC<MainProps> = ({ className, children, ...restProps }) => {
   const rootClassName = classNames(styles.main, className);
 
   return (
@@ -50,7 +50,7 @@ export function Main({ className, children, ...restProps }: MainProps): ReactNod
       {children}
     </main>
   );
-}
+};
 
 /** Set of UI components to define page layout. */
 export const Layout = {

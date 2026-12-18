@@ -1,4 +1,4 @@
-import { type ReactNode, useContext, useEffect, useState } from 'react';
+import { type FC, useContext, useEffect, useState } from 'react';
 import { useLocation, useNavigate } from '@krutoo/utils/react';
 import { ShowcaseContext, useMenuItems, useStorySearchResult } from '../../context/showcase';
 import { CrossSVG } from '../../icons';
@@ -11,7 +11,7 @@ export interface MenuModalProps {
   onClose?: VoidFunction;
 }
 
-export function MenuModal({ open, onClose }: MenuModalProps): ReactNode {
+export const MenuModal: FC<MenuModalProps> = ({ open, onClose }) => {
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -123,4 +123,4 @@ export function MenuModal({ open, onClose }: MenuModalProps): ReactNode {
       </div>
     </div>
   );
-}
+};

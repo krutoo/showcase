@@ -1,9 +1,9 @@
-import { type ReactNode } from 'react';
+import { type FC } from 'react';
 import { useMatchMedia } from '@krutoo/utils/react';
 import { useMainMenu } from '../../context/showcase';
 import { MenuModal } from '../menu-modal';
 
-export function AppModals(): ReactNode {
+export const AppModals: FC = () => {
   const [open, setOpen] = useMainMenu();
   const mobile = useMatchMedia('(max-width: 960px)');
 
@@ -12,4 +12,4 @@ export function AppModals(): ReactNode {
   }
 
   return <MenuModal open={open} onClose={() => setOpen(false)} />;
-}
+};

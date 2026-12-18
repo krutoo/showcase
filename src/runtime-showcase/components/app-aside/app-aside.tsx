@@ -1,4 +1,4 @@
-import { type ReactNode, useContext, useState } from 'react';
+import { type FC, useContext, useState } from 'react';
 import { useLocation, useMatchMedia, useNavigate } from '@krutoo/utils/react';
 import classNames from 'classnames';
 import {
@@ -12,7 +12,7 @@ import { Aside } from '../layout';
 import { Menu } from '../menu';
 import styles from './app-aside.m.css';
 
-export function AppAside(): ReactNode {
+export const AppAside: FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const { config } = useContext(ShowcaseContext);
@@ -103,4 +103,4 @@ export function AppAside(): ReactNode {
       )}
     </Aside>
   );
-}
+};
