@@ -22,22 +22,19 @@ const defaultThemes = {
  * @returns Promise.
  */
 export function getDefaultHighlighter(): Promise<HighlighterCore> {
+  // @todo надо как-то подгружать языки по требованию с помощью loadLanguage
   return createHighlighterCore({
     engine: createJavaScriptRegexEngine(),
     langs: [
       // default langs:
       import('shiki/langs/html.mjs'),
-      import('shiki/langs/md.mjs'),
-      import('shiki/langs/mdx.mjs'),
-
       import('shiki/langs/css.mjs'),
-      import('shiki/langs/scss.mjs'),
-
       import('shiki/langs/js.mjs'),
+      import('shiki/langs/json.mjs'),
       import('shiki/langs/jsx.mjs'),
       import('shiki/langs/ts.mjs'),
       import('shiki/langs/tsx.mjs'),
-      import('shiki/langs/json.mjs'),
+      import('shiki/langs/md.mjs'),
     ],
     themes: [
       // default themes:
