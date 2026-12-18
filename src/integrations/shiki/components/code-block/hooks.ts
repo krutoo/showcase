@@ -1,19 +1,15 @@
 import { useContext, useEffect, useMemo, useState } from 'react';
+import { once } from '@krutoo/utils';
 import type { HighlighterCore } from 'shiki/core';
 import { CodeBlockContext, defaultCodeBlockContextValue } from './context';
-import { getDefaultHighlighterCore, getDefaultTheme } from './utils';
+import { getDefaultHighlighter, getDefaultTheme } from './utils';
 
-interface SingletonPool {
-  highlighter: HighlighterCore | null;
-}
-
-const singletons: SingletonPool = {
-  highlighter: null,
-};
+// IMPORTANT: make singleton by using once
+const initDefaultHighlighterCore = once(getDefaultHighlighter);
 
 export function useHighlighter(): {
   highlighter: HighlighterCore | null;
-  getTheme: (ctx: { colorScheme: string | undefined }) => string;
+  getTheme: (ctx: { colorScheme: string | undefined }) => string | Record<string, string>;
 } {
   const context = useContext(CodeBlockContext);
   const { highlighter: givenHighlighter, theme: givenTheme } = context;
@@ -26,18 +22,11 @@ export function useHighlighter(): {
 
     let mount = true;
 
-    if (singletons.highlighter) {
-      setHighlighter(singletons.highlighter);
-      return;
-    }
-
-    getDefaultHighlighterCore()
+    initDefaultHighlighterCore()
       .then(result => {
         if (!mount) {
           return;
         }
-
-        singletons.highlighter = result;
 
         setHighlighter(result);
       })

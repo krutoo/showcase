@@ -1,46 +1,40 @@
-import {
-  type HTMLAttributes,
-  type ReactNode,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-} from 'react';
+import { type FC, type HTMLAttributes, useContext, useMemo } from 'react';
 import { ColorSchemesContext } from '../../../../runtime-showcase';
 import { useHighlighter } from './hooks';
 import type { CodeBlockProps } from './types';
 import { defineSource } from './utils';
 
-export function CodeBlock({
+/**
+ * Shiki-based code block with syntax highlighting.
+ * @param props Props.
+ * @returns `ReactNode`.
+ */
+export const CodeBlock: FC<CodeBlockProps> = ({
   rootRef,
   lang,
   children,
   background,
   style,
   ...restProps
-}: CodeBlockProps): ReactNode {
+}) => {
   const { colorScheme } = useContext(ColorSchemesContext);
   const { highlighter, getTheme } = useHighlighter();
-  const [parsed, setParsed] = useState<string | null>(null);
 
   const source = useMemo(() => {
     return defineSource({ children, lang });
   }, [children, lang]);
 
-  useEffect(() => {
-    if (!source) {
-      setParsed(null);
-      return;
-    }
-
-    if (!highlighter) {
-      return;
+  const parsed = useMemo<string | null>(() => {
+    if (!source || !highlighter) {
+      return null;
     }
 
     try {
+      const theme = getTheme({ colorScheme });
+
       const html = highlighter.codeToHtml(source.code, {
         lang: source.lang ?? 'plaintext',
-        theme: getTheme({ colorScheme }),
+        ...(typeof theme === 'string' ? { theme } : { themes: theme, defaultColor: false }),
         transformers:
           background === 'unset'
             ? [
@@ -53,10 +47,12 @@ export function CodeBlock({
             : undefined,
       });
 
-      setParsed(html);
+      return html;
     } catch (error) {
       // eslint-disable-next-line no-console
       console.error(error);
+
+      return null;
     }
   }, [highlighter, getTheme, colorScheme, source, background]);
 
@@ -75,4 +71,4 @@ export function CodeBlock({
   }
 
   return <div ref={rootRef} {...props} />;
-}
+};

@@ -17,7 +17,11 @@ const defaultThemes = {
   },
 };
 
-export function getDefaultHighlighterCore(): Promise<HighlighterCore> {
+/**
+ * Returns promise that resolves with default configured highlighter.
+ * @returns Promise.
+ */
+export function getDefaultHighlighter(): Promise<HighlighterCore> {
   return createHighlighterCore({
     engine: createJavaScriptRegexEngine(),
     langs: [
@@ -43,8 +47,21 @@ export function getDefaultHighlighterCore(): Promise<HighlighterCore> {
   });
 }
 
-export function getDefaultTheme({ colorScheme }: { colorScheme?: string }): string {
-  if (colorScheme === 'dark') {
+/**
+ * Returns default theme.
+ * When called without arguments returns "dual theme" object.
+ * @param ctx Context.
+ * @returns Theme.
+ */
+export function getDefaultTheme(ctx?: { colorScheme?: string }): string | Record<string, string> {
+  if (!ctx) {
+    return {
+      light: defaultThemes.light.name,
+      dark: defaultThemes.dark.name,
+    };
+  }
+
+  if (ctx.colorScheme === 'dark') {
     return defaultThemes.dark.name;
   }
 
