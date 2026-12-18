@@ -13,7 +13,7 @@
   grid-column: 1 / 4;
   height: var(--showcase-ui-header-height, 64px);
   background: var(--showcase-ui-bg-primary, #fff);
-  color: var(--showcase-ui-text-primary, #111);
+  color: var(--showcase-ui-text-primary, #222);
   padding: 0 2rem;
   display: flex;
   align-items: center;
@@ -37,7 +37,7 @@
   display: flex;
   flex-direction: column;
   background: var(--showcase-ui-bg-primary, #fff);
-  color: var(--showcase-ui-text-primary, #111);
+  color: var(--showcase-ui-text-primary, #222);
   box-shadow: 1px 0 0 0 var(--showcase-ui-border-primary, #ddd);
 }
 
@@ -57,7 +57,7 @@
   min-height: 100%;
   overflow: hidden;
   background: var(--showcase-ui-bg-primary, none);
-  color: var(--showcase-ui-text-primary, #111);
+  color: var(--showcase-ui-text-primary, #222);
 }
 
 /* preset: "fixed nav" (fixed header and sidebar) */

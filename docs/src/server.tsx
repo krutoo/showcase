@@ -11,6 +11,7 @@ import './reset.css';
 import './showcase.css';
 
 const { validStories } = filterValidStories(foundStories);
+
 const criticalScript = await fs.readFile(
   path.resolve(process.cwd(), './temp/critical/index.js'),
   'utf-8',

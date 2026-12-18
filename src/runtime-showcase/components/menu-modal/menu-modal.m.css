@@ -6,7 +6,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  color: var(--showcase-ui-text-primary, #111);
+  color: var(--showcase-ui-text-primary, #222);
   background: var(--showcase-ui-bg-primary, #fff);
   display: flex;
   flex-direction: column;
