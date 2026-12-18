@@ -7,7 +7,7 @@ export interface ColorSchemeInitOptions {
   title: string;
 
   /** Same as `colorSchemes.defaults` in `ShowcaseApp`. */
-  defaults: boolean;
+  defaults?: boolean;
 }
 
 /**

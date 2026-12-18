@@ -29,19 +29,23 @@
     "lint": "eslint --flag unstable_native_nodejs_ts_config . && prettier . --check && ls-lint",
     "fmt": "prettier . --write",
     "build": "node scripts/build.ts",
-    "watch": "node --watch-path=./src scripts/build.ts"
+    "watch": "node --watch-path=./src scripts/build.ts",
+    "test": "node --import ./scripts/identity-loader.ts --import ./scripts/setup-tests.ts ./scripts/test.ts"
   },
   "devDependencies": {
     "@babel/cli": "^7.26.4",
     "@babel/core": "^7.26.7",
     "@eslint/compat": "^2.0.3",
     "@eslint/js": "^9.35.0",
+    "@happy-dom/global-registrator": "^21.0.4",
     "@krutoo/presets": "^0.0.4",
     "@krutoo/utils": "^0.0.40",
     "@ls-lint/ls-lint": "^2.3.1",
     "@rspack/cli": "^2.0.6",
     "@rspack/core": "^2.0.6",
     "@rspack/dev-server": "^2.0.3",
+    "@std/expect": "npm:@jsr/std__expect@^1.0.20",
+    "@testing-library/react": "^16.3.3",
     "@trivago/prettier-plugin-sort-imports": "^6.0.2",
     "@types/node": "^22.10.10",
     "@types/react": "^18.3.18",
@@ -53,7 +57,7 @@
     "prettier": "^3.4.2",
     "shiki": "^4.5.0",
     "tsc-alias": "^1.9.12",
-    "typescript": "^5.9.2",
+    "typescript": "^6.0.3",
     "typescript-eslint": "^8.57.2"
   },
   "dependencies": {
