@@ -1,4 +1,4 @@
-import { type MouseEvent, type ReactNode, useContext, useState } from 'react';
+import { type FC, type MouseEvent, useContext, useState } from 'react';
 import classNames from 'classnames';
 import type { StoryService } from '#runtime';
 import { ShowcaseContext } from '../../context/showcase';
@@ -12,7 +12,7 @@ export interface StoryViewerProps {
   story: StoryService;
 }
 
-export function StoryViewer({ story }: StoryViewerProps): ReactNode {
+export const StoryViewer: FC<StoryViewerProps> = ({ story }) => {
   const { config } = useContext(ShowcaseContext);
   const { routing } = config;
   const [sourcesOpen, setSourcesOpen] = useState(false);
@@ -61,4 +61,4 @@ export function StoryViewer({ story }: StoryViewerProps): ReactNode {
       )}
     </div>
   );
-}
+};

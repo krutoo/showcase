@@ -1,5 +1,6 @@
 import {
   type AnchorHTMLAttributes,
+  type FC,
   type HTMLAttributes,
   type MouseEvent,
   type ReactNode,
@@ -23,6 +24,16 @@ export interface MenuProps<T> {
   isActive?: (item: T) => boolean;
   isInteractive?: (item: T) => boolean;
   onItemClick?: (event: MouseEvent<HTMLElement>, data: T) => void;
+}
+
+export interface MenuItemProps extends HTMLAttributes<HTMLDivElement> {
+  active?: boolean;
+  open?: boolean;
+  defaultOpen?: boolean;
+}
+
+export interface MenuItemTitleProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
+  interactive?: boolean;
 }
 
 interface MenuItemContextValue {
@@ -97,18 +108,14 @@ export function Menu<T>({
   );
 }
 
-export function MenuItem({
+export const MenuItem: FC<MenuItemProps> = ({
   active = false,
   open: openProp,
   defaultOpen,
   children,
   className,
   ...restProps
-}: HTMLAttributes<HTMLDivElement> & {
-  active?: boolean;
-  open?: boolean;
-  defaultOpen?: boolean;
-}): ReactNode {
+}) => {
   const [store] = useState(() =>
     createStore<{ open: boolean }>({
       open: openProp ?? defaultOpen ?? true,
@@ -136,17 +143,15 @@ export function MenuItem({
       </div>
     </MenuItemContext.Provider>
   );
-}
+};
 
-export function MenuItemTitle({
+export const MenuItemTitle: FC<MenuItemTitleProps> = ({
   interactive = true,
   children,
   className,
   onClick,
   ...restProps
-}: AnchorHTMLAttributes<HTMLAnchorElement> & {
-  interactive?: boolean;
-}): ReactNode {
+}) => {
   const { store, controlled } = useContext(MenuItemContext);
 
   return (
@@ -168,13 +173,13 @@ export function MenuItemTitle({
       {children}
     </a>
   );
-}
+};
 
-export function MenuItemBody({
+export const MenuItemBody: FC<HTMLAttributes<HTMLDivElement>> = ({
   children,
   className,
   ...restProps
-}: HTMLAttributes<HTMLDivElement>): ReactNode {
+}) => {
   const { store } = useContext(MenuItemContext);
   const state = useSyncExternalStore(store.subscribe, store.get, store.get);
 
@@ -187,4 +192,4 @@ export function MenuItemBody({
       {children}
     </div>
   );
-}
+};

@@ -1,8 +1,8 @@
-import type { ReactNode } from 'react';
+import type { FC } from 'react';
 import { useStories } from '../../context/showcase';
 import styles from './story-placeholder.m.css';
 
-export function StoryPlaceholder(): ReactNode {
+export const StoryPlaceholder: FC = () => {
   const stories = useStories();
 
   return (
@@ -24,4 +24,4 @@ export function StoryPlaceholder(): ReactNode {
       )}
     </div>
   );
-}
+};

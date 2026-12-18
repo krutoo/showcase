@@ -1,9 +1,9 @@
-import { type ReactNode, useContext } from 'react';
+import { type FC, useContext } from 'react';
 import { ColorSchemesContext } from '../../context/color-schemes';
 import { MoonSVG, SunSVG } from '../../icons';
 import styles from './color-scheme-toggle.m.css';
 
-export function ColorSchemeToggle(): ReactNode {
+export const ColorSchemeToggle: FC = () => {
   const { colorScheme, onColorSchemeToggle } = useContext(ColorSchemesContext);
 
   const handleClick = () => {
@@ -16,4 +16,4 @@ export function ColorSchemeToggle(): ReactNode {
       {colorScheme === 'dark' && <MoonSVG className={styles.icon} />}
     </button>
   );
-}
+};

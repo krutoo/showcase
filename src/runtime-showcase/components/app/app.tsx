@@ -1,4 +1,4 @@
-import { type ReactNode, useContext, useMemo } from 'react';
+import { type FC, useContext, useMemo } from 'react';
 import classNames from 'classnames';
 import { ColorSchemesContext } from '../../context/color-schemes';
 import { ComponentRegistryContext } from '../../context/component-registry';
@@ -6,7 +6,7 @@ import { Layout } from '../layout';
 import { useColorSchemeRoot } from './hooks';
 import styles from './app.m.css';
 
-export function App(): ReactNode {
+export const App: FC = () => {
   const { Header, Aside, Main, Modals } = useContext(ComponentRegistryContext);
 
   const { colorScheme, toggleColorScheme, props } = useColorSchemeRoot({
@@ -36,4 +36,4 @@ export function App(): ReactNode {
       <Modals />
     </ColorSchemesContext.Provider>
   );
-}
+};

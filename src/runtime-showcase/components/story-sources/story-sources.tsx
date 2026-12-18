@@ -1,4 +1,4 @@
-import { type ReactNode, useContext, useEffect, useState } from 'react';
+import { type FC, useContext, useEffect, useState } from 'react';
 import classNames from 'classnames';
 import { type StoryModule } from '#core';
 import { ComponentRegistryContext } from '../../context/component-registry';
@@ -10,7 +10,7 @@ export interface StorySourcesProps {
   className?: string;
 }
 
-export function StorySources({ story, className }: StorySourcesProps): ReactNode {
+export const StorySources: FC<StorySourcesProps> = ({ story, className }) => {
   const { CodeBlock } = useContext(ComponentRegistryContext);
 
   const [sourceIndex, setSourceIndex] = useState(-1);
@@ -60,4 +60,4 @@ export function StorySources({ story, className }: StorySourcesProps): ReactNode
       </PlateBody>
     </Plate>
   );
-}
+};

@@ -1,4 +1,4 @@
-import { type ReactNode, useContext } from 'react';
+import { type FC, useContext } from 'react';
 import { useMatchMedia } from '@krutoo/utils/react';
 import { ShowcaseContext } from '../../context/showcase';
 import { BurgerMenuSVG } from '../../icons';
@@ -6,7 +6,7 @@ import { ColorSchemeToggle } from '../color-scheme-toggle';
 import { Link } from '../link';
 import styles from './header-links.m.css';
 
-export function HeaderButtons(): ReactNode {
+export const HeaderButtons: FC = () => {
   const { config, menu } = useContext(ShowcaseContext);
   const { headerLinks, colorSchemes } = config;
   const mobile = useMatchMedia('(max-width: 960px)');
@@ -34,4 +34,4 @@ export function HeaderButtons(): ReactNode {
       )}
     </div>
   );
-}
+};

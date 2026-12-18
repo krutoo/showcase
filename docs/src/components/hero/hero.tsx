@@ -1,10 +1,10 @@
-import { useContext } from 'react';
+import { type FC, useContext } from 'react';
 import { ColorSchemesContext, Link, RoutingContext } from '@krutoo/showcase';
 import classNames from 'classnames';
 import { withPublicPath } from '../../utils';
 import styles from './hero.m.css';
 
-export function Hero() {
+export const Hero: FC = () => {
   const { pathnameToUrl } = useContext(RoutingContext);
   const { colorScheme } = useContext(ColorSchemesContext);
 
@@ -49,4 +49,4 @@ export function Hero() {
       </div>
     </div>
   );
-}
+};

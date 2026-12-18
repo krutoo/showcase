@@ -1,4 +1,4 @@
-import type { CSSProperties, HTMLAttributes } from 'react';
+import type { CSSProperties, FC, HTMLAttributes } from 'react';
 import { useMatchMedia } from '@krutoo/utils/react';
 
 export interface StoryLayoutProps extends HTMLAttributes<HTMLDivElement> {
@@ -34,7 +34,7 @@ const styles = {
   } satisfies CSSProperties,
 } as const;
 
-export function StoryLayout({ variant, style, children, ...restProps }: StoryLayoutProps) {
+export const StoryLayout: FC<StoryLayoutProps> = ({ variant, style, children, ...restProps }) => {
   const mobile = useMatchMedia('(max-width: 600px)');
 
   let variantStyle = variant && styles[variant];
@@ -53,4 +53,4 @@ export function StoryLayout({ variant, style, children, ...restProps }: StoryLay
       {children}
     </div>
   );
-}
+};

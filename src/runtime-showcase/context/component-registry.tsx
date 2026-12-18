@@ -1,6 +1,7 @@
 import {
   type ComponentType,
   type Context,
+  type FC,
   type ReactNode,
   createContext,
   useContext,
@@ -25,6 +26,11 @@ export interface ShowcaseComponentMap {
   CodeBlock: ComponentType<{ lang?: string; background?: 'unset'; children?: ReactNode }>;
 }
 
+export interface ComponentsProviderProps {
+  components: Partial<ShowcaseComponentMap>;
+  children?: ReactNode;
+}
+
 export const DefaultComponents: ShowcaseComponentMap = {
   Aside: AppAside,
   Header: AppHeader,
@@ -43,13 +49,12 @@ export const ComponentRegistryContext: Context<ShowcaseComponentMap> =
 
 ComponentRegistryContext.displayName = 'ComponentRegistryContext';
 
-export function ComponentsProvider({
-  components,
-  children,
-}: {
-  components: Partial<ShowcaseComponentMap>;
-  children?: ReactNode;
-}): ReactNode {
+/**
+ * Components provider. Allows to provide custom components to `ShowcaseApp`.
+ * @param props Props.
+ * @returns `ReactNode`.
+ */
+export const ComponentsProvider: FC<ComponentsProviderProps> = ({ components, children }) => {
   const stableComponents = useShallowMemo(components);
 
   const value = useMemo<ShowcaseComponentMap>(() => {
@@ -62,8 +67,12 @@ export function ComponentsProvider({
   return (
     <ComponentRegistryContext.Provider value={value}>{children}</ComponentRegistryContext.Provider>
   );
-}
+};
 
+/**
+ * Hook to use actual provided component implementations.
+ * @returns Component map.
+ */
 export function useComponents() {
   return useContext(ComponentRegistryContext);
 }

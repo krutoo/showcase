@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { FC } from 'react';
 import type { StoryService } from '#runtime';
 import { StoryLayout } from '../story-layout';
 import styles from './story-article-view.m.css';
@@ -7,7 +7,7 @@ export interface StoryArticleViewProps {
   story: StoryService;
 }
 
-export function StoryArticleView({ story }: StoryArticleViewProps): ReactNode {
+export const StoryArticleView: FC<StoryArticleViewProps> = ({ story }) => {
   const Component = story.getComponent();
   const layout = story.getLayout();
 
@@ -18,4 +18,4 @@ export function StoryArticleView({ story }: StoryArticleViewProps): ReactNode {
       </div>
     </StoryLayout>
   );
-}
+};

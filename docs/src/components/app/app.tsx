@@ -1,3 +1,4 @@
+import type { FC } from 'react';
 import { ComponentsProvider, Link, PathnameRouting, ShowcaseApp } from '@krutoo/showcase';
 import {
   CodeBlock,
@@ -26,7 +27,7 @@ const codeBlockContext = {
   theme: getDefaultTheme(),
 };
 
-export function App({ router }: { router?: Router }) {
+export const App: FC<{ router?: Router }> = ({ router }) => {
   return (
     <MDXProvider components={mdxComponents}>
       <ComponentsProvider components={showcaseComponents}>
@@ -63,4 +64,4 @@ export function App({ router }: { router?: Router }) {
       </ComponentsProvider>
     </MDXProvider>
   );
-}
+};
