@@ -1,8 +1,8 @@
 import type { FC } from 'react';
-import { useCurrentStory } from '../../context/showcase';
-import { Main } from '../layout';
-import { StoryPlaceholder } from '../story-placeholder';
-import { StoryViewer } from '../story-viewer';
+import { Main } from '#showcase/components/layout';
+import { StoryPlaceholder } from '#showcase/components/story-placeholder';
+import { StoryViewer } from '#showcase/components/story-viewer';
+import { useCurrentStory } from '#showcase/stories';
 
 export const AppMain: FC = () => {
   const story = useCurrentStory();

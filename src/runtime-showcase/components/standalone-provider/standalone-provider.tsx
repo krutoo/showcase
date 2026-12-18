@@ -3,12 +3,16 @@ import { isObject } from '@krutoo/utils';
 import { RouterContext, useStableCallback } from '@krutoo/utils/react';
 import { BrowserRouter } from '@krutoo/utils/router';
 import { createStore } from '@krutoo/utils/store';
-import { RoutingContext, extendRouting } from '../../context/routing';
-import { ShowcaseContext, type ShowcaseContextValue } from '../../context/showcase';
-import { useMountEffect } from '../../shared/hooks';
-import type { ShowcaseRouting, StandaloneAppConfig } from '../../types';
-import { findFirstMenuItem, getMenuItems } from '../../utils/menu';
-import { QueryRouting } from '../../utils/routing';
+import { findFirstMenuItem, getMenuItems } from '#showcase/menu';
+import {
+  QueryRouting,
+  RoutingContext,
+  type ShowcaseRouting,
+  extendRouting,
+} from '#showcase/routing';
+import { useMountEffect } from '#showcase/shared/hooks';
+import { ShowcaseContext, type ShowcaseContextValue } from '#showcase/stories';
+import type { StandaloneAppConfig } from '#showcase/types';
 
 export interface StandaloneProviderProps extends StandaloneAppConfig {
   children?: ReactNode;

@@ -1,6 +1,6 @@
 import { type FC, useContext } from 'react';
-import { ColorSchemesContext } from '../../context/color-schemes';
-import { MoonSVG, SunSVG } from '../../icons';
+import { ColorSchemesContext } from '#showcase/color-scheme';
+import { MoonSVG, SunSVG } from '#showcase/icons';
 import styles from './color-scheme-toggle.m.css';
 
 export const ColorSchemeToggle: FC = () => {

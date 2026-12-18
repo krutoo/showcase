@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { useStories } from '../../context/showcase';
+import { useStories } from '#showcase/stories';
 import styles from './story-placeholder.m.css';
 
 export const StoryPlaceholder: FC = () => {

@@ -1,8 +1,8 @@
 import { debounce } from '@krutoo/utils';
 import chokidar from 'chokidar';
-import { emitStoriesEntrypoint } from './emit-stories-entrypoint';
-import type { EmitStoriesEntrypointConfig } from './types';
-import { validateConfig } from './utils';
+import { emitStoriesEntrypoint } from './emit-stories-entrypoint.ts';
+import type { EmitStoriesEntrypointConfig } from './types.ts';
+import { validateConfig } from './utils.ts';
 
 /**
  * Enables watching story modules and updates entrypoint on change.

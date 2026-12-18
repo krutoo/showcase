@@ -1,15 +1,11 @@
 import { type FC, useContext, useState } from 'react';
 import { useLocation, useMatchMedia, useNavigate } from '@krutoo/utils/react';
 import classNames from 'classnames';
-import {
-  ShowcaseContext,
-  useCurrentStory,
-  useMenuItems,
-  useStorySearchResult,
-} from '../../context/showcase';
-import { Input } from '../input';
-import { Aside } from '../layout';
-import { Menu } from '../menu';
+import { Input } from '#showcase/components/input';
+import { Aside } from '#showcase/components/layout';
+import { Menu } from '#showcase/components/menu';
+import { useMenuItems } from '#showcase/menu';
+import { ShowcaseContext, useCurrentStory, useStorySearchResult } from '#showcase/stories';
 import styles from './app-aside.m.css';
 
 export const AppAside: FC = () => {

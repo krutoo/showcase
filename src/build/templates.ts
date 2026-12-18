@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { isObject } from '@krutoo/utils';
-import type { EmitStoriesEntrypointConfig, StoryModuleData } from './types';
-import { normalizePathname } from './utils';
+import type { EmitStoriesEntrypointConfig, StoryModuleData } from './types.ts';
+import { normalizePathname } from './utils.ts';
 
 interface StoryTemplateProps {
   config: Required<EmitStoriesEntrypointConfig>;

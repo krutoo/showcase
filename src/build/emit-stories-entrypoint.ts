@@ -1,9 +1,9 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { defineStories } from './define-stories';
-import { EntrypointTemplate } from './templates';
-import type { EmitStoriesEntrypointConfig } from './types';
-import { validateConfig } from './utils';
+import { defineStories } from './define-stories.ts';
+import { EntrypointTemplate } from './templates.ts';
+import type { EmitStoriesEntrypointConfig } from './types.ts';
+import { validateConfig } from './utils.ts';
 
 /**
  * Searches all story-modules and emits file that exports all as array.

@@ -1,9 +1,10 @@
 import { type FC, useContext, useEffect, useState } from 'react';
 import { useLocation, useNavigate } from '@krutoo/utils/react';
-import { ShowcaseContext, useMenuItems, useStorySearchResult } from '../../context/showcase';
-import { CrossSVG } from '../../icons';
-import { Input } from '../input';
-import { Menu, MenuItem, MenuItemTitle } from '../menu';
+import { Input } from '#showcase/components/input';
+import { Menu, MenuItem, MenuItemTitle } from '#showcase/components/menu';
+import { CrossSVG } from '#showcase/icons';
+import { useMenuItems } from '#showcase/menu';
+import { ShowcaseContext, useStorySearchResult } from '#showcase/stories';
 import styles from './menu-modal.m.css';
 
 export interface MenuModalProps {

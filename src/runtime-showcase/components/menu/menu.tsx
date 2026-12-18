@@ -12,7 +12,7 @@ import {
 import { useIsomorphicLayoutEffect } from '@krutoo/utils/react';
 import { type Store, createStore } from '@krutoo/utils/store';
 import classNames from 'classnames';
-import { ChevronRightSVG } from '../../icons';
+import { ChevronRightSVG } from '#showcase/icons';
 import styles from './menu.m.css';
 
 export interface MenuProps<T> {

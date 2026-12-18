@@ -1,8 +1,8 @@
 import { type FC, type HTMLAttributes, useContext, useMemo } from 'react';
-import { ColorSchemesContext } from '../../../../runtime-showcase';
-import { useHighlighter } from './hooks';
-import type { CodeBlockProps } from './types';
-import { defineSource } from './utils';
+import { ColorSchemesContext } from '#showcase/color-scheme';
+import { useHighlighter } from './hooks.ts';
+import type { CodeBlockProps } from './types.ts';
+import { defineSource } from './utils.ts';
 
 /**
  * Shiki-based code block with syntax highlighting.

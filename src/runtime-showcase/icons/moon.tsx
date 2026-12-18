@@ -1,5 +1,5 @@
 import { type ComponentType, type SVGProps, forwardRef } from 'react';
-import type { IconProps } from './types';
+import type { IconProps } from './types.ts';
 
 export const MoonSVG: ComponentType<SVGProps<SVGSVGElement>> = forwardRef<SVGSVGElement, IconProps>(
   function Moon(props, ref) {

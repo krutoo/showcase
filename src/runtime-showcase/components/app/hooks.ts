@@ -1,7 +1,7 @@
 import { useContext, useEffect, useMemo } from 'react';
 import { useMatchMedia, useStorageItem } from '@krutoo/utils/react';
-import { ShowcaseContext } from '../../context/showcase';
-import { setColorScheme } from '../../utils/set-color-scheme';
+import { setColorScheme } from '#showcase/color-scheme';
+import { ShowcaseContext } from '#showcase/stories';
 
 export interface UseColorSchemeRootOptions {
   classes: Record<string, string | undefined>;

@@ -1,17 +1,6 @@
-import type { Router, RouterLocation } from '@krutoo/utils/router';
+import type { Router } from '@krutoo/utils/router';
 import type { StoryModule } from '#core';
-
-/** Routing interface to define story urls. */
-export interface ShowcaseRouting {
-  /** Get story pathname from location. */
-  getStoryPathname: (location: RouterLocation) => string | null;
-
-  /** Get url to story sandbox url. */
-  getStorySandboxUrl: (story: StoryModule) => string;
-
-  /** Get url to story showcase page url. */
-  getStoryShowcaseUrl: (story: StoryModule) => string;
-}
+import type { ShowcaseRouting } from '#showcase/routing';
 
 export interface StandaloneAppConfig {
   /** Your application name. */

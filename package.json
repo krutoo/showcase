@@ -52,7 +52,7 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "prettier": "^3.4.2",
     "shiki": "^4.5.0",
-    "tsc-alias": "^1.8.10",
+    "tsc-alias": "^1.9.12",
     "typescript": "^5.9.2",
     "typescript-eslint": "^8.57.2"
   },
@@ -79,13 +79,13 @@
     "README.md"
   ],
   "exports": {
-    ".": "./dist/runtime-showcase/index.js",
+    ".": "./dist/runtime-showcase/mod.js",
     "./styles.css": "./css/showcase.css",
-    "./sandbox": "./dist/runtime-sandbox/index.js",
-    "./runtime": "./dist/runtime/index.js",
-    "./core": "./dist/core/index.js",
-    "./build": "./dist/build/index.js",
-    "./integrations-shiki": "./dist/integrations/shiki/index.js"
+    "./sandbox": "./dist/runtime-sandbox/mod.js",
+    "./runtime": "./dist/runtime/mod.js",
+    "./core": "./dist/core/mod.js",
+    "./build": "./dist/build/mod.js",
+    "./integrations-shiki": "./dist/integrations/shiki/mod.js"
   },
   "sideEffects": [
     "*.css"

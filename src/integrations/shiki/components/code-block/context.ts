@@ -1,6 +1,6 @@
 import { createContext } from 'react';
 import type { HighlighterCore } from 'shiki/core';
-import { getDefaultTheme } from './utils';
+import { getDefaultTheme } from './utils.ts';
 
 export interface CodeBlockContextValue {
   /** Highlighter instance or null. */

@@ -1,4 +1,4 @@
-import type { EmitStoriesEntrypointConfig } from './types';
+import type { EmitStoriesEntrypointConfig } from './types.ts';
 
 /**
  * From given config returns config with all options set.

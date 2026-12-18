@@ -1,17 +1,18 @@
 import { type FC, type MouseEvent, useContext, useState } from 'react';
 import classNames from 'classnames';
 import type { StoryService } from '#runtime';
-import { ShowcaseContext } from '../../context/showcase';
-import { Link } from '../link';
-import { Plate, PlateBody, PlateHeader } from '../plate';
-import { StoryArticleView } from '../story-article-view';
-import { StorySources } from '../story-sources';
+import { Link } from '#showcase/components/link';
+import { Plate, PlateBody, PlateHeader } from '#showcase/components/plate';
+import { StoryArticleView } from '#showcase/components/story-article-view';
+import { StorySources } from '#showcase/components/story-sources';
+import { ShowcaseContext } from '#showcase/stories';
 import styles from './story-viewer.m.css';
 
 export interface StoryViewerProps {
   story: StoryService;
 }
 
+// @todo rename to StoryView
 export const StoryViewer: FC<StoryViewerProps> = ({ story }) => {
   const { config } = useContext(ShowcaseContext);
   const { routing } = config;

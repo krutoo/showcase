@@ -23,8 +23,8 @@ async function emitCssModuleExports(data: {
 
 const config: Configuration = {
   entry: {
-    showcase: './src/runtime-showcase/index.ts',
-    'integrations-shiki': './src/integrations/shiki/index.ts',
+    showcase: './src/runtime-showcase/mod.ts',
+    'integrations-shiki': './src/integrations/shiki/mod.ts',
   },
   output: {
     path: path.resolve(import.meta.dirname, 'temp'),
