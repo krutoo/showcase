@@ -29,7 +29,7 @@ export function useColorSchemeRoot({
 }: UseColorSchemeRootOptions): UseColorSchemeRootReturn {
   const { config } = useContext(ShowcaseContext);
   const { title } = config;
-  const { defaults, enabled, attributeTarget } = config.colorSchemes;
+  const { defaults = true, enabled, attributeTarget } = config.colorSchemes;
 
   const preferredDark = useMatchMedia('(prefers-color-scheme: dark)');
   const defaultScheme = preferredDark ? 'dark' : 'light';
