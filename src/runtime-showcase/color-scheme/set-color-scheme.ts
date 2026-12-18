@@ -1,3 +1,5 @@
+const ATTR_NAME = 'data-color-scheme';
+
 /**
  * Sets color scheme related attributes to given element.
  * @param target Element.
@@ -10,10 +12,8 @@ export function setColorScheme(
   scheme: string | undefined,
   className?: string,
 ): VoidFunction {
-  const attrName = 'data-color-scheme';
-
   if (scheme) {
-    target.setAttribute(attrName, scheme);
+    target.setAttribute(ATTR_NAME, scheme);
   }
 
   if (className) {
@@ -22,7 +22,7 @@ export function setColorScheme(
 
   return () => {
     if (scheme) {
-      target.removeAttribute(attrName);
+      target.removeAttribute(ATTR_NAME);
     }
 
     if (className) {
