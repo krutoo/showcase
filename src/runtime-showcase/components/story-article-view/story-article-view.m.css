@@ -118,7 +118,7 @@
   padding: 1rem;
   border-radius: 0.5rem;
   background-color: var(--showcase-ui-bg-secondary, #f9fafb);
-  color: var(--showcase-ui-text-primary, #111);
+  color: var(--showcase-ui-text-primary, #222);
   box-shadow: inset 0 0 0 1px var(--showcase-ui-border-primary, #ddd);
   overflow: hidden;
   overflow-x: auto;

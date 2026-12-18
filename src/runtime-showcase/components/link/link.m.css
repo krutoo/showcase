@@ -1,6 +1,6 @@
 .subtle {
   box-sizing: border-box;
-  color: var(--showcase-ui-text-primary, #111);
+  color: var(--showcase-ui-text-primary, #222);
   text-decoration: none;
 }
 
