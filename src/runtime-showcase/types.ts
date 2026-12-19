@@ -15,12 +15,6 @@ export interface StandaloneAppConfig {
   /** All stories you want to show. */
   stories: StoryModule[];
 
-  /**
-   * How to define story URL.
-   * @deprecated Use `routing` instead.
-   */
-  defineStoryUrl?: (story: StoryModule) => string;
-
   /** Router implementation. */
   router?: Router;
 
