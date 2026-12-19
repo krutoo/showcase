@@ -1,7 +1,7 @@
 import { type FC, useMemo, useRef, useState } from 'react';
 import { useIsomorphicLayoutEffect } from '@krutoo/utils/react';
 import { StoryService } from '#runtime';
-import { StoryLayout } from '#showcase/components/story-layout';
+import { StoryLayout } from '#runtime/components/story-layout';
 import type { SandboxAppProps } from './types.ts';
 
 export const SandboxApp: FC<SandboxAppProps> = ({
