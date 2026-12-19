@@ -1,20 +1,14 @@
 import { type FC, useContext, useMemo } from 'react';
 import classNames from 'classnames';
 import { ColorSchemesContext } from '#showcase/color-scheme';
+import { useColorSchemeRoot } from '#showcase/color-scheme';
 import { ComponentRegistryContext } from '#showcase/component-registry';
 import { Layout } from '#showcase/components/layout';
-import { useColorSchemeRoot } from './hooks.ts';
 import styles from './app.m.css';
 
 export const App: FC = () => {
   const { Header, Aside, Main, Modals } = useContext(ComponentRegistryContext);
-
-  const { colorScheme, toggleColorScheme, props } = useColorSchemeRoot({
-    classes: {
-      dark: styles[`default-color-scheme-dark`],
-      light: styles[`default-color-scheme-light`],
-    },
-  });
+  const { colorScheme, toggleColorScheme, props } = useColorSchemeRoot();
 
   const colorSchemeContext = useMemo(
     () => ({
@@ -28,7 +22,7 @@ export const App: FC = () => {
 
   return (
     <ColorSchemesContext.Provider value={colorSchemeContext}>
-      <Layout.Root className={rootClassName} data-color-scheme={props?.dataAttr}>
+      <Layout.Root {...props} className={rootClassName}>
         <Header />
         <Aside />
         <Main />

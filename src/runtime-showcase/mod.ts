@@ -5,8 +5,11 @@ export { type StandaloneAppConfig as ShowcaseAppConfig } from './types.ts';
 export { ShowcaseApp } from './components/showcase-app/mod.ts';
 
 // Color schemes
-export { type ColorSchemesContextValue, ColorSchemesContext } from './color-scheme/context.ts';
-export { initColorScheme } from './color-scheme/init-color-scheme.ts';
+export {
+  type ColorSchemesContextValue,
+  ColorSchemesContext,
+  initColorScheme,
+} from './color-scheme/mod.ts';
 
 // Page layout
 export { Layout } from './components/layout/mod.ts';
