@@ -1,6 +1,5 @@
 import { setColorScheme } from './set-color-scheme.ts';
-// @todo вынести как-то чтобы тут не смотреть в components
-import styles from '../components/app/app.m.css';
+import styles from './color-schemes.m.css';
 
 export interface ColorSchemeInitOptions {
   /** Same as `title` in `ShowcaseApp`. */
@@ -26,7 +25,7 @@ export function initColorScheme(options: ColorSchemeInitOptions): void {
   const storageKey = `${title ?? 'showcase'}:color-scheme`;
   const savedScheme = localStorage.getItem(storageKey) ?? undefined;
   const scheme = savedScheme ?? defaultScheme;
-  const className = defaults ? styles[`default-color-scheme-${scheme}`] : undefined;
+  const className = defaults ? styles[`default-${scheme}`] : undefined;
 
   setColorScheme(document.documentElement, scheme, className);
 }

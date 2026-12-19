@@ -164,12 +164,24 @@ describe('initColorScheme', () => {
     localStorage.setItem('foobar:color-scheme', 'dark');
 
     expect(document.documentElement.getAttribute('data-color-scheme')).toBe(null);
-    expect(document.documentElement.classList.contains('default-color-scheme-dark')).toBe(false);
+    expect(document.documentElement.classList.contains('default-dark')).toBe(false);
 
     initColorScheme({ title: 'foobar' });
 
     expect(document.documentElement.getAttribute('data-color-scheme')).toBe('dark');
-    expect(document.documentElement.classList.contains('default-color-scheme-dark')).toBe(true);
+    expect(document.documentElement.classList.contains('default-dark')).toBe(true);
+  });
+
+  test('should works correctly when light is stored', () => {
+    localStorage.setItem('foobar:color-scheme', 'light');
+
+    expect(document.documentElement.getAttribute('data-color-scheme')).toBe(null);
+    expect(document.documentElement.classList.contains('default-light')).toBe(false);
+
+    initColorScheme({ title: 'foobar' });
+
+    expect(document.documentElement.getAttribute('data-color-scheme')).toBe('light');
+    expect(document.documentElement.classList.contains('default-light')).toBe(true);
   });
 
   test('should skip class add when `defaults` is false', () => {
@@ -195,6 +207,6 @@ describe('initColorScheme', () => {
 
     expect(document.documentElement.getAttribute('data-color-scheme')).toBe('dark');
     expect(document.documentElement.classList.length).toBe(1);
-    expect(document.documentElement.classList.contains('default-color-scheme-dark')).toBe(true);
+    expect(document.documentElement.classList.contains('default-dark')).toBe(true);
   });
 });
