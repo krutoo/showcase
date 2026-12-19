@@ -34,6 +34,12 @@ const styles = {
   } satisfies CSSProperties,
 } as const;
 
+/**
+ * Layout for story content. Implements `meta.parameters.layout`.
+ * @param props Props.
+ * @returns `ReactNode`.
+ * @internal
+ */
 export const StoryLayout: FC<StoryLayoutProps> = ({ variant, style, children, ...restProps }) => {
   const mobile = useMatchMedia('(max-width: 600px)');
 
