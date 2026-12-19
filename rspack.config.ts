@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import * as utils from '@krutoo/utils/rspack';
 import { type Configuration } from '@rspack/core';
+import * as cssLoader from 'css-loader';
 import packageJson from './package.json' with { type: 'json' };
 
 async function emitCssModuleExports(data: {
@@ -45,7 +46,17 @@ const config: Configuration = {
       },
       cssModules: {
         auto: /\.(module|m)\.css$/i,
-        localIdentName: 'showcase__[local]--[hash:4]',
+        localIdentName: 'showcase__[name]__[local]--[hash:4]',
+        getLocalIdent: (
+          context: object,
+          localIdentName: string,
+          localName: string,
+          options: object,
+        ) => {
+          const ident = cssLoader.defaultGetLocalIdent(context, localIdentName, localName, options);
+
+          return ident.replace(/\.(m|module)__/, '__').replace('[local]', localName);
+        },
         exportLocalsConvention: 'as-is',
         namedExport: false,
         getJSON: emitCssModuleExports,
