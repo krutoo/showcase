@@ -10,9 +10,9 @@ import {
   type ShowcaseRouting,
   extendRouting,
 } from '#showcase/routing';
-import { useMountEffect } from '#showcase/shared/hooks';
 import { ShowcaseContext, type ShowcaseContextValue } from '#showcase/stories';
 import type { StandaloneAppConfig } from '#showcase/types';
+import { useMountEffect } from '../../shared/hooks/mod.ts';
 
 export interface StandaloneProviderProps extends StandaloneAppConfig {
   children?: ReactNode;
@@ -26,7 +26,6 @@ export const StandaloneProvider: FC<StandaloneProviderProps> = props => {
     defaultStory: givenDefaultStory,
     router: givenRouter,
     routing: givenRouting,
-    defineStoryUrl,
   } = props;
 
   const menuStore = useMemo(() => createStore<{ open: boolean }>({ open: false }), []);
@@ -35,18 +34,8 @@ export const StandaloneProvider: FC<StandaloneProviderProps> = props => {
   const router = useMemo(() => givenRouter ?? new BrowserRouter(), [givenRouter]);
 
   const routing = useMemo<ShowcaseRouting>(() => {
-    if (defineStoryUrl) {
-      const base = new QueryRouting();
-
-      return {
-        getStoryPathname: base.getStoryPathname.bind(base),
-        getStoryShowcaseUrl: base.getStoryShowcaseUrl.bind(base),
-        getStorySandboxUrl: defineStoryUrl,
-      };
-    }
-
     return givenRouting ?? new QueryRouting();
-  }, [givenRouting, defineStoryUrl]);
+  }, [givenRouting]);
 
   const extendedRouting = useMemo(() => {
     return extendRouting(routing, stories);
