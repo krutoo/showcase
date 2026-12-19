@@ -1,8 +1,11 @@
-import { type FC, type ReactNode, useEffect, useMemo } from 'react';
+import { type FC, type ReactNode, useContext, useEffect, useMemo } from 'react';
 import { isObject } from '@krutoo/utils';
 import { RouterContext, useStableCallback } from '@krutoo/utils/react';
 import { BrowserRouter } from '@krutoo/utils/router';
 import { createStore } from '@krutoo/utils/store';
+import { COMPONENTS_STUB } from '#showcase/component-registry';
+import { ComponentRegistryContext } from '#showcase/component-registry';
+import { DefaultComponents } from '#showcase/component-registry/defaults';
 import { findFirstMenuItem, getMenuItems } from '#showcase/menu';
 import {
   QueryRouting,
@@ -10,9 +13,9 @@ import {
   type ShowcaseRouting,
   extendRouting,
 } from '#showcase/routing';
+import { useMountEffect } from '#showcase/shared/hooks';
 import { ShowcaseContext, type ShowcaseContextValue } from '#showcase/stories';
 import type { StandaloneAppConfig } from '#showcase/types';
-import { useMountEffect } from '../../shared/hooks/mod.ts';
 
 export interface StandaloneProviderProps extends StandaloneAppConfig {
   children?: ReactNode;
@@ -115,10 +118,20 @@ export const StandaloneProvider: FC<StandaloneProviderProps> = props => {
     }
   });
 
+  const components = useContext(ComponentRegistryContext);
+
   return (
     <RouterContext.Provider value={router}>
       <RoutingContext.Provider value={extendedRouting}>
-        <ShowcaseContext.Provider value={context}>{children}</ShowcaseContext.Provider>
+        <ShowcaseContext.Provider value={context}>
+          {components === COMPONENTS_STUB ? (
+            <ComponentRegistryContext.Provider value={DefaultComponents}>
+              {children}
+            </ComponentRegistryContext.Provider>
+          ) : (
+            children
+          )}
+        </ShowcaseContext.Provider>
       </RoutingContext.Provider>
     </RouterContext.Provider>
   );

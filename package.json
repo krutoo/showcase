@@ -25,7 +25,7 @@
     }
   },
   "scripts": {
-    "check": "tsc -p . --noEmit",
+    "check": "tsc -p . --noEmit && dpdm --no-warning --no-tree",
     "lint": "eslint --flag unstable_native_nodejs_ts_config . && prettier . --check && ls-lint",
     "fmt": "prettier . --write",
     "build": "node scripts/build.ts",
@@ -50,6 +50,7 @@
     "@types/node": "^22.10.10",
     "@types/react": "^18.3.18",
     "css-loader": "^7.1.2",
+    "dpdm": "^5.0.0",
     "eslint": "^9.35.0",
     "eslint-plugin-jsdoc": "^62.8.1",
     "eslint-plugin-react": "^7.37.5",
