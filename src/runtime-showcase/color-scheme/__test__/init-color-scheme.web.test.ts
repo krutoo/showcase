@@ -3,11 +3,59 @@ import { MediaQueryListMock } from '@krutoo/utils/testing';
 import { expect } from '@std/expect';
 import { initColorScheme } from '../init-color-scheme.ts';
 
-export class MemoryStorage implements Storage {
+class MemoryStorage implements Storage {
   protected entries: Map<string, string>;
 
   constructor() {
     this.entries = new Map();
+
+    return new Proxy(this, {
+      get: (target, prop: string | symbol) => {
+        if (typeof prop === 'symbol' || prop in target) {
+          const value = Reflect.get(target, prop);
+
+          return typeof value === 'function' ? value.bind(target) : value;
+        }
+
+        return target.getItem(prop) ?? undefined;
+      },
+
+      set: (target, prop: string | symbol, value: unknown) => {
+        if (typeof prop === 'symbol' || prop in target) {
+          return Reflect.set(target, prop, value);
+        }
+
+        target.setItem(prop, String(value));
+
+        return true;
+      },
+
+      deleteProperty: (target, prop: string | symbol) => {
+        if (typeof prop === 'symbol' || prop in target) {
+          return Reflect.deleteProperty(target, prop);
+        }
+
+        target.removeItem(prop);
+
+        return true;
+      },
+
+      ownKeys: target => {
+        return Array.from(target.entries.keys());
+      },
+
+      getOwnPropertyDescriptor: (target, prop: string | symbol) => {
+        if (typeof prop === 'string' && target.entries.has(prop)) {
+          return {
+            enumerable: true,
+            configurable: true,
+            value: target.getItem(prop),
+          };
+        }
+
+        return Reflect.getOwnPropertyDescriptor(target, prop);
+      },
+    });
   }
 
   get length(): number {
@@ -40,19 +88,19 @@ export class MemoryStorage implements Storage {
 }
 
 class MediaQueryListPool {
-  protected defaults: Map<string, boolean>;
   protected map: Map<string, MediaQueryListMock[]>;
+  protected defaults: Map<string, boolean>;
 
   constructor() {
     this.map = new Map();
     this.defaults = new Map();
   }
 
-  setDefault(query: string, matches: boolean) {
+  setDefault(query: string, matches: boolean): void {
     this.defaults.set(query, matches);
   }
 
-  create(query: string) {
+  create(query: string): MediaQueryListMock {
     const mql = new MediaQueryListMock(query);
 
     mql.simulateChange({
@@ -68,7 +116,7 @@ class MediaQueryListPool {
     return mql;
   }
 
-  simulateChange(entries: Array<{ query: string; matches: boolean }>) {
+  simulateChange(entries: Array<{ query: string; matches: boolean }>): void {
     for (const { query, matches } of entries) {
       const list = this.map.get(query);
 
@@ -82,7 +130,7 @@ class MediaQueryListPool {
     }
   }
 
-  reset() {
+  reset(): void {
     this.defaults.clear();
     this.map.clear();
   }

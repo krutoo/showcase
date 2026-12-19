@@ -9,7 +9,7 @@
     "inlineSources": true
   },
   "include": ["src"],
-  "exclude": ["node_modules", "dist", "docs", "examples"],
+  "exclude": ["node_modules", "dist", "docs", "examples", "**/__test__/*"],
   "tsc-alias": {
     "resolveFullPaths": true,
     "verbose": false
