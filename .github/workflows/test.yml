@@ -24,6 +24,9 @@ jobs:
       - name: Unit tests
         run: npm run test
 
+      - name: Lint
+        run: npm run lint
+
       - name: Build and pack
         run: |
           npm run build

@@ -12,6 +12,9 @@
       "#showcase/components/*": ["./src/runtime-showcase/components/*/mod.ts"],
       "#showcase/icons": ["./src/runtime-showcase/icons/mod.ts"],
       "#showcase/component-registry": ["./src/runtime-showcase/component-registry/_mod.ts"],
+      "#showcase/component-registry/defaults": [
+        "./src/runtime-showcase/component-registry/defaults.ts"
+      ],
       "#showcase/routing": ["./src/runtime-showcase/routing/mod.ts"],
       "#showcase/menu": ["./src/runtime-showcase/menu/mod.ts"],
       "#showcase/color-scheme": ["./src/runtime-showcase/color-scheme/mod.ts"],

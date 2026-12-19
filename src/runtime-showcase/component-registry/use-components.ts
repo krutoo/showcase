@@ -1,7 +1,5 @@
-import { useContext, useMemo } from 'react';
-import { useShallowMemo } from '@krutoo/utils/react';
+import { useContext } from 'react';
 import { ComponentRegistryContext } from './context.ts';
-import { DefaultComponents } from './defaults.ts';
 import type { ShowcaseComponentMap } from './types.ts';
 
 /**
@@ -9,12 +7,5 @@ import type { ShowcaseComponentMap } from './types.ts';
  * @returns Component map.
  */
 export function useComponents(): ShowcaseComponentMap {
-  const customComponents = useShallowMemo(useContext(ComponentRegistryContext));
-
-  return useMemo<ShowcaseComponentMap>(() => {
-    return {
-      ...DefaultComponents,
-      ...customComponents,
-    };
-  }, [customComponents]);
+  return useContext(ComponentRegistryContext);
 }

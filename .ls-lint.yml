@@ -1,9 +1,9 @@
 ls:
   '{src,scripts}':
-    .dir: kebab-case
+    .dir: kebab-case | regex:__test__
     .js: kebab-case
     .jsx: kebab-case
-    .ts: kebab-case
+    .ts: kebab-case | regex:_mod
     .tsx: kebab-case
 
 ignore:
